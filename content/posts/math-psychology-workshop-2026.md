@@ -5,14 +5,16 @@ title_zh: "BSD Lab 参与组织的第二届数学与心理学交叉学科研讨�
 title_en: "BSD Lab Helps Organize the Second Interdisciplinary Workshop on Mathematics and Psychology"
 summary_zh: "11月28日至29日，来自18所高校和科研机构的24位学者齐聚华南师范大学，围绕“计算、表征与认知”作专题报告并参加两场圆桌讨论。"
 summary_en: "On November 28–29, 24 researchers from 18 universities and research institutions gathered at South China Normal University for talks and two roundtables on computation, representation, and cognition."
-cover_image: /posts/default-cover.svg
-wechat_cover_image: /posts/default-cover.svg
+cover_image: /posts/math-psychology-workshop-2026/opening-group-photo.jpg
+wechat_cover_image: /posts/math-psychology-workshop-2026/opening-group-photo.jpg
 tags:
   - workshop
   - lab update
 publish_to_wechat: false
 ---
 <!-- zh -->
+*开幕式后，与会代表在华南师范大学心理学院楼前合影。*
+
 2026年11月28日至29日，第二届数学与心理学交叉学科研讨会（M×P 2026）在华南师范大学石牌校区心理学院举行。会议由广东省脑认知与人的素质发展基础学科研究中心和华南师范大学心理学院共同主办，华南师范大学数学科学学院支持。BSD Lab 的沈路、韩彪与蔡玉璇、叶颀共同组织了本届会议。开幕式上，韩彪介绍会议主题与议程，莫雷教授在致辞中鼓励数学与心理学研究者围绕具体科学问题开展合作。
 
 ## 四个专题，从数量判断到时序记忆
@@ -28,6 +30,8 @@ publish_to_wechat: false
 [会议主页](https://mp.bsd-lab.org/index.html)
 
 <!-- en -->
+*Workshop participants gather for a group photo outside the School of Psychology at South China Normal University after the opening ceremony.*
+
 The Second Interdisciplinary Workshop on Mathematics and Psychology (M×P 2026) took place on November 28–29, 2026, at the School of Psychology on South China Normal University’s Shipai campus. The workshop was jointly hosted by the Guangdong research center for brain cognition and human development and the university’s School of Psychology, with support from its School of Mathematical Sciences. BSD Lab’s Lu Shen and Biao Han organized the workshop together with Yuxuan Cai and Qi Ye. At the opening, Han introduced the theme and program, and Professor Lei Mo encouraged researchers in mathematics and psychology to collaborate on specific scientific questions.
 
 ## Four sessions, from numerosity judgments to temporal memory
