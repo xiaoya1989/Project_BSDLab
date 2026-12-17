@@ -25,8 +25,8 @@ publish_to_wechat: false
 
 脑磁图（MEG）显示，声音还在播放时，可懂和不可懂的语音都能引起节律反应。声音停止后，研究者只在可懂语音条件下观察到清晰的小脑回响。在这段静默期，小脑与参与语言加工的左额下回还在先前的节拍上表现出耦合。
 
-<figure class="news-article__figure">
-  <img src="/posts/zoefel-alamia-2026/zoefel.jpg" alt="Benedikt Zoefel 在讲台旁展示语音节律示意图" loading="lazy">
+<figure class="news-article__figure news-article__figure--wide">
+  <img src="/posts/zoefel-alamia-2026/zoefel-slides.jpg" alt="Benedikt Zoefel 在讲台旁，屏幕上的总结页展示时间预测、注意波动与神经反馈三项研究" loading="lazy">
   <figcaption>Benedikt Zoefel 研究员介绍如何利用语音停止后的节律回响研究时间预测。</figcaption>
 </figure>
 
@@ -44,8 +44,8 @@ publish_to_wechat: false
 
 10:30–11:30，Alamia 研究员作了题为《振荡行波：与预测加工及信息流的关系》的报告。他用一个生活中的例子说明，为什么一个努力减小误差的系统，反而会产生振荡。
 
-<figure class="news-article__figure">
-  <img src="/posts/zoefel-alamia-2026/alamia.jpg" alt="Andrea Alamia 站在心理学院讲台后，身后是报告投影" loading="lazy">
+<figure class="news-article__figure news-article__figure--wide">
+  <img src="/posts/zoefel-alamia-2026/alamia-slides.jpg" alt="Andrea Alamia 站在讲台后，屏幕上是振荡行波与预测加工及信息流的报告标题页" loading="lazy">
   <figcaption>Andrea Alamia 研究员介绍振荡行波与预测加工及信息流的关系。</figcaption>
 </figure>
 
@@ -76,8 +76,8 @@ From 09:30 to 10:30, Zoefel presented “From Neural Signatures of Attention and
 
 Magnetoencephalography (MEG) showed that both intelligible and unintelligible speech elicited rhythmic responses during playback. Once the sound stopped, a clear cerebellar echo appeared only after intelligible speech. During this interval, activity in the cerebellum was also coupled at the preceding rate with activity in the left inferior frontal gyrus, a region involved in language processing.
 
-<figure class="news-article__figure">
-  <img src="/posts/zoefel-alamia-2026/zoefel.jpg" alt="Benedikt Zoefel beside a diagram of speech rhythms at the lectern" loading="lazy">
+<figure class="news-article__figure news-article__figure--wide">
+  <img src="/posts/zoefel-alamia-2026/zoefel-slides.jpg" alt="Benedikt Zoefel at the lectern beside a summary slide on temporal prediction, attention fluctuations and neurofeedback" loading="lazy">
   <figcaption>Benedikt Zoefel explains how rhythmic echoes after speech stops can help researchers study temporal prediction.</figcaption>
 </figure>
 
@@ -95,8 +95,8 @@ A control group saw a replay of another listener’s feedback. Among younger lis
 
 From 10:30 to 11:30, Alamia spoke on “Oscillatory traveling waves: relationship to predictive processes and information flow”. He began with an everyday example of how a system trying to reduce an error can end up oscillating.
 
-<figure class="news-article__figure">
-  <img src="/posts/zoefel-alamia-2026/alamia.jpg" alt="Andrea Alamia at the lectern in front of the projection screen" loading="lazy">
+<figure class="news-article__figure news-article__figure--wide">
+  <img src="/posts/zoefel-alamia-2026/alamia-slides.jpg" alt="Andrea Alamia at the lectern with the title slide on oscillatory traveling waves, predictive processes and information flow" loading="lazy">
   <figcaption>Andrea Alamia discusses how oscillatory traveling waves relate to predictive processes and information flow.</figcaption>
 </figure>
 
