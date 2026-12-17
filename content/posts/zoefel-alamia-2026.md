@@ -1,8 +1,8 @@
 ---
 slug: zoefel-alamia-2026
 date: 2026-12-14
-title_zh: "节拍停了，大脑还在预测吗？Benedikt Zoefel 与 Andrea Alamia 谈注意和脑振荡"
-title_en: "Does the Brain Keep Time After the Beat Stops? Benedikt Zoefel and Andrea Alamia on Attention and Brain Rhythms"
+title_zh: "从脑振荡看注意、预测与信息流｜Benedikt Zoefel 与 Andrea Alamia 讲座回顾"
+title_en: "Brain Rhythms, Attention, Prediction and Information Flow | Talks by Benedikt Zoefel and Andrea Alamia"
 summary_zh: "语音停下后，脑活动还会延续原来的节拍。视觉刺激消失时，脑电行波也会改变方向。两场报告探讨了怎样用这些变化检验大脑的预测机制。"
 summary_en: "Brain activity can keep the rhythm of speech after it stops. When a visual stimulus disappears, the dominant direction of EEG waves can shift. Two talks explored how these changes can test theories of prediction."
 cover_image: /posts/zoefel-alamia-2026/group.jpg
