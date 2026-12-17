@@ -5,7 +5,7 @@ title_zh: "节拍停了，大脑还在预测吗？Benedikt Zoefel 与 Andrea Ala
 title_en: "Does the Brain Keep Time After the Beat Stops? Benedikt Zoefel and Andrea Alamia on Attention and Brain Rhythms"
 summary_zh: "语音停下后，脑活动还会延续原来的节拍。视觉刺激消失时，脑电行波也会改变方向。两场报告探讨了怎样用这些变化检验大脑的预测机制。"
 summary_en: "Brain activity can keep the rhythm of speech after it stops. When a visual stimulus disappears, the dominant direction of EEG waves can shift. Two talks explored how these changes can test theories of prediction."
-cover_image: /posts/default-cover.svg
+cover_image: /posts/zoefel-alamia-2026/group.jpg
 cover_link: ""
 wechat_cover_image: ""
 tags:
@@ -25,6 +25,11 @@ publish_to_wechat: false
 
 脑磁图（MEG）显示，声音还在播放时，可懂和不可懂的语音都能引起节律反应。声音停止后，研究者只在可懂语音条件下观察到清晰的小脑回响。在这段静默期，小脑与参与语言加工的左额下回还在先前的节拍上表现出耦合。
 
+<figure class="news-article__figure">
+  <img src="/posts/zoefel-alamia-2026/zoefel.jpg" alt="Benedikt Zoefel 在讲台旁展示语音节律示意图" loading="lazy">
+  <figcaption>Benedikt Zoefel 研究员介绍如何利用语音停止后的节律回响研究时间预测。</figcaption>
+</figure>
+
 如果下一串词和上一串一样快，延续刚才的节拍和准备迎接下一串，听起来完全一样。Zoefel 介绍了一个巧妙的改动，让快慢两种速度交替出现。这样，在同一段静默中，研究者就能分别追踪大脑对旧节拍的反应，以及它何时开始为新节拍做准备。
 
 **持续听下去，注意本身也有节奏吗？** 在另一项实验里，听者一直听每秒三拍的语音。研究者同时观察脑电（EEG）跟随语音节拍的稳定程度和 α 波的功率。把时间轴拉长，两条曲线呈现出相反的起伏。脑电跟得更稳时，α 功率往往较低。两项指标的慢波动约为 0.05–0.07 Hz，一轮约需 15–20 秒。这个周期描述的是对声音的反应如何变化，声音本身一直保持着每秒三拍的速度。
@@ -36,6 +41,11 @@ publish_to_wechat: false
 ## Andrea Alamia｜波峰先到的地方，信息也先到吗？
 
 10:30–11:30，Alamia 研究员作了题为《振荡行波：与预测加工及信息流的关系》的报告。他用一个生活中的例子说明，为什么一个努力减小误差的系统，反而会产生振荡。
+
+<figure class="news-article__figure">
+  <img src="/posts/zoefel-alamia-2026/alamia.jpg" alt="Andrea Alamia 站在心理学院讲台后，身后是报告投影" loading="lazy">
+  <figcaption>Andrea Alamia 研究员介绍振荡行波与预测加工及信息流的关系。</figcaption>
+</figure>
 
 淋浴时水太凉，往热水方向拧了一点，水温没变，于是再拧一点。等热水终于流到身上，水已经太烫了。往回调时，同样的延迟又让人矫枉过正。在他展示的视觉系统模型中，高层向低层发送预测，低层把预测与输入的偏差传回高层。信号往返需要时间，模型中的预测和误差就可能交替起伏，形成约 10 Hz 的 α 振荡。
 
@@ -62,6 +72,11 @@ From 09:30 to 10:30, Zoefel presented “From Neural Signatures of Attention and
 
 Magnetoencephalography (MEG) showed that both intelligible and unintelligible speech elicited rhythmic responses during playback. Once the sound stopped, a clear cerebellar echo appeared only after intelligible speech. During this interval, activity in the cerebellum was also coupled at the preceding rate with activity in the left inferior frontal gyrus, a region involved in language processing.
 
+<figure class="news-article__figure">
+  <img src="/posts/zoefel-alamia-2026/zoefel.jpg" alt="Benedikt Zoefel beside a diagram of speech rhythms at the lectern" loading="lazy">
+  <figcaption>Benedikt Zoefel explains how rhythmic echoes after speech stops can help researchers study temporal prediction.</figcaption>
+</figure>
+
 If the next sequence has the same tempo as the last one, keeping the old beat and preparing for the next one look identical. Zoefel described a simple change to the experiment. Alternating fast and slow sequences gave researchers two distinct rhythms to track within the same silence, one associated with the preceding words and the other with the words to come.
 
 **Does sustained attention have a rhythm of its own?** In another experiment, listeners heard a steady stream of speech at three beats per second. The team measured how reliably the electroencephalogram (EEG) tracked the beat and monitored the power of alpha oscillations. On a longer timescale, the two measures rose and fell in opposition. More consistent tracking tended to coincide with lower alpha power. These slow fluctuations occurred at about 0.05–0.07 Hz, roughly one cycle every 15–20 seconds. The brain’s response varied while the speech kept its steady beat.
@@ -73,6 +88,11 @@ A control group saw a replay of another listener’s feedback. Among younger lis
 ## Andrea Alamia | Does information travel in the same direction as a wave?
 
 From 10:30 to 11:30, Alamia spoke on “Oscillatory traveling waves: relationship to predictive processes and information flow”. He began with an everyday example of how a system trying to reduce an error can end up oscillating.
+
+<figure class="news-article__figure">
+  <img src="/posts/zoefel-alamia-2026/alamia.jpg" alt="Andrea Alamia at the lectern in front of the projection screen" loading="lazy">
+  <figcaption>Andrea Alamia discusses how oscillatory traveling waves relate to predictive processes and information flow.</figcaption>
+</figure>
 
 The shower feels cold. You turn up the hot water, feel no change and turn it up again. By the time the hot water reaches you, it is too hot. The same delay makes you overshoot as you turn it back down. In Alamia’s model of the visual system, higher levels send predictions down and lower levels send the mismatch between predictions and input back up. With time delays on both paths, predictions and errors can oscillate in the alpha band, near 10 Hz.
 
