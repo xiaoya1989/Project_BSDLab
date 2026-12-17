@@ -15,7 +15,7 @@ tags:
 publish_to_wechat: false
 ---
 <!-- zh -->
-2026 年 12 月 14 日上午，BSD Lab 邀请法国国家科学研究中心（CNRS）图卢兹大脑与认知研究中心（CerCo）的 Benedikt Zoefel 和 Andrea Alamia 两位研究员，在心理学院 214 会议室作学术报告。
+2026 年 12 月 14 日上午，BSD Lab 邀请法国国家科学研究中心（CNRS）图卢兹大脑与认知研究中心（CerCo）的 [Benedikt Zoefel](https://benediktzoefel.wixsite.com/home/team) 和 [Andrea Alamia](https://artipago.github.io/) 两位研究员，在心理学院 214 会议室作学术报告。
 
 ## Benedikt Zoefel｜语音停下后，脑活动还跟着哪一个节拍？
 
@@ -66,7 +66,7 @@ Alamia 以估计前车距离为例。晴天和雾天，司机都可能估计前�
 两场报告都给听众留下了一个可以带回实验设计的问题。如果两种机制能画出同样的曲线，改变什么条件，才能让它们给出不同的预期？对 Zoefel 来说，可以让静默前后的语速不同。对 Alamia 来说，可以保持输入方向不变，改变沿途的连接性质。
 
 <!-- en -->
-On the morning of 14 December 2026, BSD Lab hosted Benedikt Zoefel and Andrea Alamia, researchers at the CNRS Brain and Cognition Research Center (CerCo) in Toulouse, France, in Room 214 of the School of Psychology.
+On the morning of 14 December 2026, BSD Lab hosted [Benedikt Zoefel](https://benediktzoefel.wixsite.com/home/team) and [Andrea Alamia](https://artipago.github.io/), researchers at the CNRS Brain and Cognition Research Center (CerCo) in Toulouse, France, in Room 214 of the School of Psychology.
 
 ## Benedikt Zoefel | Which beat does the brain follow in silence?
 
