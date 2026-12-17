@@ -138,7 +138,7 @@ collections:
     files:
       - name: jianan-zhu
         label: 朱嘉楠 / Jianan Zhu
-        file: team_members/Jianan-Zhu/profile.json
+        file: team_members/jianan-zhu/profile.json
         fields: &member_profile_fields
           - label: 英文姓名
             name: name
@@ -225,11 +225,11 @@ collections:
               - { label: GitHub, name: github, widget: string, required: false }
       - name: mingxia-yang
         label: 杨铭霞 / Mingxia Yang
-        file: team_members/Mingxia-Yang/profile.json
+        file: team_members/mingxia-yang/profile.json
         fields: *member_profile_fields
       - name: tingyu-zhou
         label: 周廷玉 / Tingyu Zhou
-        file: team_members/Tingyu-Zhou/profile.json
+        file: team_members/tingyu-zhou/profile.json
         fields: *member_profile_fields
       - name: dingxian-huang
         label: 黄定贤 / Dingxian Huang
