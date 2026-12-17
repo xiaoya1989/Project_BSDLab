@@ -38,6 +38,8 @@ publish_to_wechat: false
 
 对照组看到的是另一位听者的反馈回放。在年轻听者中，训练期间只有看到自身反馈的一组出现了目标语音 N1 增强的现象。Zoefel 还比较了 N1 的变化与语音理解成绩的变化。两者的关联为后续研究提供了线索。训练结束后效果能维持多久、能否帮助人们在真实环境中听清对话，仍需进一步检验。
 
+**BSD Lab 的延伸思考｜声音停了，两次闪光还会被看成一次吗？** 在我们参与的[视听整合研究](https://elifesciences.org/reviewed-preprints/105531)中，加入声音后，观察者更容易把相隔稍久的两次闪光看成一次。这种视觉整合时间窗的延长与视觉皮层 α 振荡频率降低有关。Zoefel 的报告让我们想到，可以把两次闪光放进语音结束后的静默期，让第一闪落在预期的下一拍，或落在两拍之间。保持两次闪光的间隔不变，比较两种情况下看见“一次”的比例，就能检验听觉节拍留下的时间预期是否也会影响视觉整合。
+
 ## Andrea Alamia｜波峰先到的地方，信息也先到吗？
 
 10:30–11:30，Alamia 研究员作了题为《振荡行波：与预测加工及信息流的关系》的报告。他用一个生活中的例子说明，为什么一个努力减小误差的系统，反而会产生振荡。
@@ -58,6 +60,8 @@ Alamia 以估计前车距离为例。晴天和雾天，司机都可能估计前�
 **但直接改变可预测性时，结果出乎意料。** 在一项视觉统计学习实验中，研究者改变了图形出现的概率。按照原来的假设，图形越难预测，后向波应该越弱，前向波应该越强。实验没有观察到这种变化。Alamia 提出，图形出现的概率和它何时出现，可能涉及不同的预测过程。现有测量对这些差异有多敏感，也值得检验。
 
 最后，Alamia 演示了一个反例。模型从低层接收输入，信息向高层传递。当前向连接从兴奋性变为抑制性时，按波峰先后判断的传播方向却可以反过来。研究者又用格兰杰因果分析问了另一个问题：已知一个区域过去的活动，再加入另一区域的历史，能否更准确地预测它接下来的活动？在这个模型里，这种方法仍能识别出自下而上的影响。**仅凭波峰到达的先后，无法确定信息流向。**
+
+**BSD Lab 的延伸思考｜能看出大脑在期待什么，也能看出这份期待从哪里来吗？** 在我们参与的[先验知识与意识知觉研究](https://pubmed.ncbi.nlm.nih.gov/37536980/)中，观察者知道一幅模糊图像里藏着什么之后，更容易认出其中的物体。图像出现前的 α 活动模式和出现后持续的神经表征都与这一过程有关。沿着 Alamia 的思路，可以在同一批试次里分别追踪三个问题：何时能从脑活动中读出物体身份，α 波往哪里走，哪个脑区的活动能帮助预测另一个脑区的后续反应。尤其值得看的是，后向波同样强的两次试验里，人为什么只在其中一次认出了物体？
 
 两场报告都给听众留下了一个可以带回实验设计的问题。如果两种机制能画出同样的曲线，改变什么条件，才能让它们给出不同的预期？对 Zoefel 来说，可以让静默前后的语速不同。对 Alamia 来说，可以保持输入方向不变，改变沿途的连接性质。
 
@@ -85,6 +89,8 @@ Zoefel closed with a problem familiar to anyone who has tried to follow a conver
 
 A control group saw a replay of another listener’s feedback. Among younger listeners, only the group receiving feedback from their own brain activity showed an increase in the magnitude of the target N1 during training. Zoefel also examined how changes in N1 related to changes in speech comprehension scores. The association suggests a direction for further work. How long any benefits last and whether they transfer to everyday conversations remain open questions.
 
+**A question for BSD Lab | Once the sound stops, will two flashes still look like one?** In a [study of audiovisual integration](https://elifesciences.org/reviewed-preprints/105531) involving members of our lab, adding a sound allowed observers to perceive two flashes as one even at longer intervals. This wider window of visual integration was associated with slower alpha oscillations in visual cortex. Zoefel’s talk suggested a variation. During the silence after rhythmic speech, the first flash could fall on the next expected beat or halfway between beats. With the interval between flashes held constant, comparing how often observers report a single flash would test whether a lingering expectation about sound timing also shapes visual integration.
+
 ## Andrea Alamia | Does information travel in the same direction as a wave?
 
 From 10:30 to 11:30, Alamia spoke on “Oscillatory traveling waves: relationship to predictive processes and information flow”. He began with an everyday example of how a system trying to reduce an error can end up oscillating.
@@ -105,5 +111,7 @@ A driver might estimate the distance to the car ahead at three metres on both a 
 **A direct test of predictability brought a surprise.** In a visual statistical learning experiment, the team varied the probability of particular shapes appearing. Less predictable shapes should have produced weaker backward waves and stronger forward waves under the original hypothesis. The team found no such effect. Alamia raised the possibility that predicting which shape will appear and predicting when it will appear engage different processes. The sensitivity of the measures also warrants investigation.
 
 Alamia ended with a counterexample. In a model, information travelled from lower to higher levels. Changing the forward connections from excitatory to inhibitory could reverse the order in which wave peaks arrived. Using Granger causality, the team asked a separate question. Given one region’s past activity, does adding another region’s history improve the prediction of its next response? In this model, that analysis still identified a bottom-up influence. **The order in which peaks arrive cannot, on its own, establish the direction of information flow.**
+
+**A question for BSD Lab | If we can tell what the brain expects, can we tell where that expectation comes from?** In a [study of prior knowledge and conscious perception](https://pubmed.ncbi.nlm.nih.gov/37536980/) involving members of our lab, knowing what was hidden in an ambiguous image helped observers recognise the object. Patterns of alpha activity before the image appeared and persistent neural representations afterwards were both implicated. Alamia’s talk suggests asking three questions on the same trials. When can we decode the object’s identity? Which way do alpha waves travel? Which region’s activity helps predict another region’s subsequent response? A particularly revealing comparison would be two trials with equally strong backward waves. Why did the observer recognise the object on only one of them?
 
 Both talks left the audience with a question for their own experiments. When two mechanisms produce the same trace, what change would make their predictions diverge? Zoefel varied the speech rates on either side of a silence. Alamia kept the direction of input fixed and changed the properties of the connections along the way.
