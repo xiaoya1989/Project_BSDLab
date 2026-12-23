@@ -50,26 +50,26 @@
         "kicker": "South China Normal University",
         "title1": "Brain State",
         "title2": "Dynamics Lab",
-        "body": "How do we anticipate the next beat? We study how brain activity travels across the cortex and whether closed-loop stimulation can change what we perceive.",
+        "body": "Starlight reaches the eye. The sky unfolds in the mind. We study how neural dynamics shape what we perceive, remember and expect. We’re now exploring brain–computer interfaces for closed-loop neuromodulation.",
         "ctaPrimary": "Join us",
         "ctaSecondary": "Publications"
       },
       "what": {
-        "title": "What We Do",
-        "desc": "We integrate cognitive neuroscience with cutting-edge neurotechnology to move from observing brain states to interacting with them in real time.",
-        "methodTitle": "Methods We Combine",
-        "questionTitle": "Key Questions",
+        "title": "The Brain – is wider than the Sky –",
+        "desc": "Emily Dickinson",
+        "methodTitle": "How We Study Neural Dynamics",
+        "questionTitle": "Questions We Ask",
         "methods": [
-          "Cognitive psychology and psychophysics",
-          "EEG, fMRI, and human intracranial recordings (sEEG/ECoG)",
-          "Computational modeling of brain dynamics",
-          "Real-time decoding and closed-loop stimulation"
+          "Psychophysics to measure how sight, sound and touch interact",
+          "EEG, fMRI and intracranial recordings to trace activity across brain networks",
+          "Computational models of neural rhythms and traveling waves",
+          "Real-time decoding of brain states to determine when to stimulate"
         ],
         "questions": [
-          "How do brain states gate conscious perception?",
-          "How does information flow across distributed brain networks?",
-          "Can we predict perception from ongoing neural activity?",
-          "Can we control brain states in real time?"
+          "Can a sound change what we see?",
+          "How does memory help us anticipate what comes next?",
+          "What information do traveling waves carry across the cortex?",
+          "Does the same pulse have different effects at the peak and trough of a brain wave?"
         ]
       },
       "join": {
@@ -135,26 +135,26 @@
         "kicker": "华南师范大学",
         "title1": "BSD Lab",
         "title2": "脑状态动力学实验室",
-        "body": "大脑如何预判下一拍？我们研究神经活动如何在皮层上传播，以及闭环刺激能否改变感知。",
+        "body": "星光落入眼底，星空在脑海中升起。我们研究感知、记忆与预期背后的神经动力学，也在探索如何借助脑机接口实现闭环神经调控。",
         "ctaPrimary": "加入我们",
         "ctaSecondary": "论文发表"
       },
       "what": {
-        "title": "我们在做什么",
-        "desc": "我们融合认知神经科学与前沿神经技术，推动研究从“观察脑状态”走向“实时交互与调控脑状态”。",
-        "methodTitle": "核心方法",
-        "questionTitle": "关键科学问题",
+        "title": "大脑比天空更辽阔",
+        "desc": "艾米莉·狄金森",
+        "methodTitle": "我们如何研究神经动力学",
+        "questionTitle": "我们关心的问题",
         "methods": [
-          "认知心理学与心理物理学",
-          "EEG、fMRI 与人类颅内记录（sEEG/ECoG）",
-          "脑动力学计算建模",
-          "实时解码与闭环刺激"
+          "用心理物理学实验测量视觉、听觉与触觉的相互影响",
+          "结合脑电、功能磁共振和颅内记录，追踪脑网络中的活动",
+          "用计算模型研究神经节律与行波",
+          "实时解码脑状态，选择施加刺激的时机"
         ],
         "questions": [
-          "脑状态如何门控意识知觉？",
-          "信息如何在分布式脑网络中流动？",
-          "能否基于持续神经活动预测知觉结果？",
-          "能否在实时中调控脑状态？"
+          "一声轻响，能否改变我们眼前的画面？",
+          "记忆如何帮助我们预判下一刻？",
+          "行波穿过大脑皮层时，携带着什么信息？",
+          "同样的脉冲，落在脑电波的波峰或波谷，效果会不同吗？"
         ]
       },
       "join": {
