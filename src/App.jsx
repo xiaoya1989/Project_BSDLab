@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BrainWaveLogo, BackgroundWave } from "./components/BrainWaveLogo";
+import { BrainExplorer } from "./components/BrainExplorer";
 import bibUrl from "../exported-references.bib?url";
 import annotationUrl from "../publications_annotation_template.csv?url";
 import publicationDoiOverrides from "./publication_doi_overrides.json";
@@ -1315,41 +1316,34 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
   );
 }
 
-function Hero({ mode, ui, links }) {
-  const isClassic = mode === "classic";
-
+function Hero({ mode, lang, ui, links }) {
+  const { kicker, title1, title2, body, ctaPrimary, ctaSecondary } = ui.hero;
   return (
-    <main className="hero">
+    <main className="hero" lang={lang}>
       <section className="hero__copy">
         <div className="hero__kicker">
           <div className="hero__line" />
-          <span>{ui.hero.kicker}</span>
+          <span>{kicker}</span>
         </div>
-
-        <h1>{ui.hero.title1}</h1>
-        <h2>{ui.hero.title2}</h2>
-
-        <p>{ui.hero.body}</p>
-
+        <h1>{title1} <em>{title2}</em></h1>
+        <p>{body}</p>
         <div className="hero__actions">
           <a href="#join" className="button button--primary">
-            {ui.hero.ctaPrimary}
+            {ctaPrimary}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6" /></svg>
           </a>
           <a href={links.publications} className="button button--ghost">
-            {ui.hero.ctaSecondary}
+            {ctaSecondary}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" /></svg>
           </a>
         </div>
       </section>
-
-      <section className="hero__visual" aria-label="BSD Lab hero graphic">
-        {isClassic ? <div className="hero__glow" /> : null}
-        <BrainWaveLogo
-          className="hero__logo"
-          maskId="hero-brain-mask"
-          showGlow={isClassic}
-          variant="hero"
-        />
-      </section>
+      <BrainExplorer
+        lang={lang}
+        dark={mode !== "classic"}
+        lectureHref={buildInternalHref("/news/zoefel-alamia-2026", lang)}
+        stimulationHref={buildInternalHref("/news/bci-direction-framing", lang)}
+      />
     </main>
   );
 }
@@ -1989,10 +1983,13 @@ function Footer({ ui, links }) {
 
 export default function App() {
   const refreshTimerRef = useRef(null);
-  const [modeControl, setModeControl] = useState("auto");
-  const [manualMode, setManualMode] = useState("classic");
+  const [modeControl] = useState(() => window.localStorage.getItem(MODE_CONTROL_KEY) === "manual" ? "manual" : "auto");
+  const [manualMode] = useState(() => {
+    const saved = window.localStorage.getItem(MANUAL_MODE_KEY);
+    return isKnownMode(saved) ? saved : "classic";
+  });
   const [autoMode, setAutoMode] = useState(() => getFallbackAutoMode(new Date()));
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(() => getLangFromUrl() || (window.localStorage.getItem(LANG_KEY) === "zh" ? "zh" : "en"));
   const [coords, setCoords] = useState(null);
   const [publications, setPublications] = useState([]);
   const [pathname, setPathname] = useState(() => getRouteFromHash());
@@ -2009,21 +2006,6 @@ export default function App() {
   );
 
   useEffect(() => {
-    const urlLang = getLangFromUrl();
-    if (urlLang) {
-      setLang(urlLang);
-    }
-
-    const savedControl = window.localStorage.getItem(MODE_CONTROL_KEY);
-    if (savedControl === "auto" || savedControl === "manual") {
-      setModeControl(savedControl);
-    }
-
-    const savedManual = window.localStorage.getItem(MANUAL_MODE_KEY);
-    if (isKnownMode(savedManual)) {
-      setManualMode(savedManual);
-    }
-
     const savedCoordsRaw = window.localStorage.getItem(LAST_COORDS_KEY);
     if (savedCoordsRaw) {
       try {
@@ -2034,11 +2016,6 @@ export default function App() {
       } catch {
         // Ignore invalid cache and continue.
       }
-    }
-
-    const savedLang = window.localStorage.getItem(LANG_KEY);
-    if (!urlLang && (savedLang === "en" || savedLang === "zh")) {
-      setLang(savedLang);
     }
   }, []);
 
@@ -2305,7 +2282,7 @@ export default function App() {
           <NewsPage post={currentPost} lang={lang} onNavigate={handleNavigate} />
         ) : (
           <>
-            <Hero mode={mode} ui={ui} links={links} />
+            <Hero mode={mode} lang={lang} ui={ui} links={links} />
             <UpdatesSection ui={ui} lang={lang} onNavigate={handleNavigate} posts={posts} />
             <WhatWeDoSection ui={ui} />
             <JoinUsSection ui={ui} />
