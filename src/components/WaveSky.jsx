@@ -1,17 +1,30 @@
 import { useEffect, useRef } from "react";
+import { enableRipples } from "./ripples";
 
-// This backdrop only repaints on resize. The live cortex runs separately so
-// pausing the model leaves the entire scene still.
 export function WaveSky({ compact = false }) {
   const ref = useRef(null);
+  const ripples = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
-    const resize = new ResizeObserver(() => paint(canvas, compact));
+    let stop;
+    const resize = new ResizeObserver(() => {
+      stop?.();
+      const surface = paint(canvas, compact);
+      if (surface && ripples.current) stop = enableRipples(canvas, ripples.current, surface);
+    });
     resize.observe(canvas);
-    return () => resize.disconnect();
+    return () => {
+      resize.disconnect();
+      stop?.();
+    };
   }, [compact]);
 
-  return <canvas ref={ref} className={compact ? "wave-sky wave-sky--banner" : "wave-sky"} aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={ref} className={compact ? "wave-sky wave-sky--banner" : "wave-sky"} aria-hidden="true" />
+      {!compact && <canvas ref={ripples} className="wave-ripples" aria-hidden="true" />}
+    </>
+  );
 }
 
 function paint(canvas, compact) {
@@ -100,4 +113,7 @@ function paint(canvas, compact) {
     ctx.globalAlpha = fade * (.08 + .11*Math.cos(z*14)**2);
     ctx.stroke();
   }
+  ctx.resetTransform();
+  ctx.globalAlpha = 1;
+  return { horizon, depth, scale };
 }
