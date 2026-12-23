@@ -8,7 +8,7 @@ const copy = {
     model: "Interactive model",
     notes: [
       "In a traveling wave, nearby points reach their peaks at slightly different times. Tap anywhere and follow the crest as it spreads from that point.",
-      "In closed-loop stimulation, a signal helps determine when to deliver a pulse. Here, an orange ring spreads outward at the peak and a teal ring contracts at the trough. These visual cues distinguish timing only. They do not predict how the brain will respond.",
+      "In closed-loop stimulation, a signal helps determine when to deliver a pulse. Both rings spread outward. The orange ring starts at the peak and travels farther than the teal ring at the trough. The ranges are illustrative and do not predict how the brain will respond.",
       "Three evenly spaced beats set up an expectation. Tap when the silent fourth beat should occur. The difference is calculated on this device and is never uploaded.",
     ],
     lecture: "Read the lecture recap",
@@ -19,7 +19,7 @@ const copy = {
     pause: "Pause motion",
     play: "Play motion",
     wave: "Tap the brain to send a wave",
-    phase: ["Pulse at peak expands · Tap for trough", "Pulse at trough contracts · Tap for peak"],
+    phase: ["Pulse at peak · Wider spread · Tap for trough", "Pulse at trough · Local spread · Tap for peak"],
     begin: "Tap to start. Watch three beats, then tap on four.",
     count: "Tap on the missing fourth beat",
     retry: "Tap to retry",
@@ -34,7 +34,7 @@ const copy = {
     model: "互动示意",
     notes: [
       "行波经过时，相邻位置会先后到达波峰。轻点任意位置，跟着橙色波峰，看它如何从指尖向外传播。",
-      "在闭环刺激中，系统根据信号选择刺激时机。这里用向外扩散的橙色光环表示波峰触发，用向内汇聚的青色光环表示波谷触发。颜色和方向仅用于区分触发时机，不代表实际的生理效应。",
+      "在闭环刺激中，系统根据信号选择刺激时机。轻点画面切换相位，观察光环从刺激点向外扩散。波峰触发的橙色光环传得更远，波谷触发的青色光环只在附近传播。传播范围仅作示意，不代表实际的生理效应。",
       "前三拍间隔相同，第四拍会留空。试着在你预期它出现的那一刻点按。时间差只在你的设备上计算，不会上传。",
     ],
     lecture: "阅读讲座回顾",
@@ -45,7 +45,7 @@ const copy = {
     pause: "暂停动画",
     play: "播放动画",
     wave: "轻点大脑，让行波从指尖出发",
-    phase: ["波峰触发，向外扩散 · 轻点切换到波谷", "波谷触发，向内汇聚 · 轻点切换到波峰"],
+    phase: ["波峰触发，扩散较远 · 轻点切换到波谷", "波谷触发，局部扩散 · 轻点切换到波峰"],
     begin: "点按开始，看完三拍，在第四拍点一下",
     count: "在空缺的第四拍点一下",
     retry: "点按重试",
@@ -64,9 +64,13 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 function pulseAt(elapsed, target) {
   const age = elapsed % 2;
   const progress = Math.min(1, age / 1.25);
+  const trough = target === 1;
+  // Both fronts move outward. Scale only the spatial extent of the response.
+  const range = trough ? .5 : 1;
   return {
-    direction: target === 0 ? 1 : -1,
-    radius: 6 + 55 * (target === 0 ? progress : 1 - progress),
+    trough,
+    range,
+    radius: (6 + 55 * progress) * range,
     strength: 1 - progress ** 4,
     flash: Math.exp(-age * 5),
     phase: (age + target) * Math.PI,
@@ -353,7 +357,7 @@ function drawTrace(canvas, { time, dark, start, origin, pulse, topic, beat }, re
   ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
   ctx.clearRect(-306, -225, 612, 450);
   const ink = dark ? "#c8dfda" : "#284a46";
-  const accent = pulse?.direction === -1 ? (dark ? "#63e1d3" : "#007b83") : (dark ? "#ffab68" : "#cb5228");
+  const accent = pulse?.trough ? (dark ? "#63e1d3" : "#007b83") : (dark ? "#ffab68" : "#cb5228");
   const age = time - start;
   if (!ready || topic === 1) {
     const center = ready ? 196 : 0;
@@ -371,8 +375,8 @@ function drawTrace(canvas, { time, dark, start, origin, pulse, topic, beat }, re
         let spacing = 4;
         if (pulse && !ready) {
           // Vary the spacing without shifting the center trace off its marker.
-          const distance = (Math.abs(x) - radius) / 40;
-          spacing *= 1 + pulse.direction * .65 * pulse.strength * Math.exp(-distance * distance);
+          const distance = (Math.abs(x) - radius) / (40 * pulse.range);
+          spacing *= 1 + .65 * pulse.strength * Math.exp(-distance * distance);
         }
         if (topic === 0) y = Math.sin(x*.026 - time*1.6 + i*.1) + .6*Math.sin(Math.abs(x-origin[0]*3)*.05-age*5)*Math.max(0,1-age*.3);
         if (topic === 2) y = Math.cos(.025*x + i*.1) * (.5 + beat);

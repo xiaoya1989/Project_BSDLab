@@ -4,7 +4,7 @@ const vertex = `
   attribute vec4 point;
   uniform vec2 angle, cursor, origin;
   uniform float size, time, hover, age, beat;
-  uniform vec4 pulse; // direction, radius, strength, flash
+  uniform vec4 pulse; // spatial scale, radius, strength, flash
   uniform int topic;
   uniform vec3 ink, accent;
   varying vec4 tint;
@@ -30,9 +30,10 @@ const vertex = `
       p.y += 1.5*sin(phase);
     } else if (topic == 1) {
       // The moving contour and the timing trace share the same wavefront.
-      impulse = pulse.z * (1.-smoothstep(0., 12., abs(d-pulse.y)));
-      float flash = pulse.w * (1.-smoothstep(0., 35., d));
-      crest = (.2+.15*cos(age*3.14159+.035*p.y)) * (1.-smoothstep(0., 95., d)) + .4*flash;
+      float localDistance = d / pulse.x;
+      impulse = pulse.z * (1.-smoothstep(0., 12., abs(d-pulse.y)/pulse.x));
+      float flash = pulse.w * (1.-smoothstep(0., 35., localDistance));
+      crest = (.2+.15*cos(age*3.14159+.035*p.y)) * (1.-smoothstep(0., 95., localDistance)) + .4*flash;
       p.xy += (p.xy-origin) / max(d, 9.) * pulse.x * (5.2*impulse + 2.5*flash);
     } else {
       crest = .17 + .15*sin(.06*p.y+time);
@@ -117,11 +118,11 @@ export function createCortex(canvas, buffer) {
       gl.uniform1f(uniforms.time, time);
       gl.uniform1f(uniforms.hover, hover);
       gl.uniform1f(uniforms.age, time - start);
-      if (pulse) gl.uniform4f(uniforms.pulse, pulse.direction, pulse.radius, pulse.strength, pulse.flash);
+      if (pulse) gl.uniform4f(uniforms.pulse, pulse.range, pulse.radius, pulse.strength, pulse.flash);
       gl.uniform1f(uniforms.beat, beat);
       gl.uniform1i(uniforms.topic, topic);
       gl.uniform3fv(uniforms.ink, dark ? [.77, .88, .88] : [.10, .22, .24]);
-      const accent = pulse?.direction === -1 ? (dark ? [.36, .9, .83] : [0, .46, .52])
+      const accent = pulse?.trough ? (dark ? [.36, .9, .83] : [0, .46, .52])
         : (dark ? [1, .62, .32] : [.91, .31, .09]);
       gl.uniform3fv(uniforms.accent, accent);
       gl.drawArrays(gl.POINTS, 0, buffer.byteLength / 4);
