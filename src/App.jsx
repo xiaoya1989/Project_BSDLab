@@ -1420,9 +1420,10 @@ function JoinUsSection({ ui }) {
   );
 }
 
+const hasCustomCover = (coverImage) => coverImage && coverImage !== "/posts/default-cover.svg";
+
 function UpdatesSection({ ui, lang, onNavigate, posts }) {
   const updates = posts;
-  const hasCustomCover = (coverImage) => coverImage && coverImage !== "/posts/default-cover.svg";
   return (
     <section className="updates-section" id="updates">
       <div className="section-heading section-heading--center">
@@ -1498,7 +1499,7 @@ function NewsPage({ post, lang, onNavigate }) {
         <p className="news-page__summary">{post.summary}</p>
       </section>
 
-      {post.coverImage ? (
+      {hasCustomCover(post.coverImage) ? (
         <figure className={`news-page__cover ${post.coverLink ? "news-page__cover--linked" : ""}`}>
           {post.coverLink ? (
             <a
