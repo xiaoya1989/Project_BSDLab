@@ -30,7 +30,6 @@ const papers = [
 
 export default function PublicationMeteors({ lang }) {
   const dialog = useRef(null);
-  const [flight, setFlight] = useState(0);
   const [selected, setSelected] = useState(null);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -39,16 +38,11 @@ export default function PublicationMeteors({ lang }) {
   if (!papers.length) return null;
 
   const zh = lang === "zh";
-  const current = papers[flight].record;
   const paper = papers[selected];
   const label = zh ? "代表作" : "Selected papers";
   const toggle = paused
     ? (zh ? "继续流星动画" : "Play shooting stars")
     : (zh ? "暂停流星动画" : "Pause shooting stars");
-
-  function openPaper() {
-    setSelected(flight);
-  }
 
   function turn(direction) {
     setSelected(index => (index + direction + papers.length) % papers.length);
@@ -57,22 +51,22 @@ export default function PublicationMeteors({ lang }) {
   return (
     <div className="meteors" data-paused={paused || !!paper}>
       <div className="meteors__sky">
-        <div className="meteors__flight" data-index={flight}
-          onAnimationIteration={event => {
-            if (event.target === event.currentTarget) setFlight(index => (index + 1) % papers.length);
-          }}>
-          <button type="button" className="meteor" aria-haspopup="dialog" onClick={openPaper}
-            aria-label={`${label} · ${current.venue} · ${current.year}`}>
-            <span className="meteor__trail" aria-hidden="true" />
-            <svg viewBox="-24 -24 48 48" fill="currentColor" aria-hidden="true">
-              <path d="M0 -22 Q1 -2 3 -1 L17 0 L3 1 Q1 2 0 22 Q-1 2 -3 1 L-17 0 L-3 -1 Q-1 -2 0 -22" />
-              <circle r="3.5" />
-            </svg>
-          </button>
-        </div>
+        {papers.map(({ doi, record }, index) => (
+          <div key={doi} className="meteors__flight" data-index={index}
+            style={{ animationDelay: `-${0.8 + index * 2.5}s` }}>
+            <button type="button" className="meteor" aria-haspopup="dialog" onClick={() => setSelected(index)}
+              aria-label={`${label} · ${record.venue} · ${record.year}`}>
+              <span className="meteor__trail" aria-hidden="true" />
+              <svg viewBox="-24 -24 48 48" fill="currentColor" aria-hidden="true">
+                <path d="M0 -22 Q1 -2 3 -1 L17 0 L3 1 Q1 2 0 22 Q-1 2 -3 1 L-17 0 L-3 -1 Q-1 -2 0 -22" />
+                <circle r="3.5" />
+              </svg>
+            </button>
+          </div>
+        ))}
       </div>
       <div className="meteors__tools">
-        <button type="button" className="meteors__hint" onClick={openPaper} aria-haspopup="dialog">
+        <button type="button" className="meteors__hint" onClick={() => setSelected(0)} aria-haspopup="dialog">
           {zh ? "点击流星，查看代表作" : "Catch a star to read a paper"}
         </button>
         <button type="button" className="meteors__pause" aria-label={toggle}

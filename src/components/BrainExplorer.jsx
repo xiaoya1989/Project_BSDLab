@@ -16,8 +16,6 @@ const copy = {
     close: "Close",
     fallback: "Tap the signal to send a wave",
     credit: "Cortical model source and license",
-    pause: "Pause motion",
-    play: "Play motion",
     wave: "Tap the brain to send a wave",
     phase: ["Pulse at peak · Wider spread · Tap for trough", "Pulse at trough · Local spread · Tap for peak"],
     begin: "Tap to start. Watch three beats, then tap on four.",
@@ -42,8 +40,6 @@ const copy = {
     close: "关闭",
     fallback: "轻点波形，让行波从指尖出发",
     credit: "皮层模型来源与许可",
-    pause: "暂停动画",
-    play: "播放动画",
     wave: "轻点大脑，让行波从指尖出发",
     phase: ["波峰触发，扩散较远 · 轻点切换到波谷", "波谷触发，局部扩散 · 轻点切换到波峰"],
     begin: "点按开始，看完三拍，在第四拍点一下",
@@ -249,8 +245,11 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
   }
 
   function choose(index) {
-    if (index === topic) return;
     resetTrial();
+    if (index === topic) {
+      info.current.showModal();
+      return;
+    }
     setTarget(0);
     scene.current.start = index === 1 ? scene.current.time : -5;
     setOrigin([0, 0]);
@@ -299,23 +298,6 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
             <a href={`${import.meta.env.BASE_URL}cortex-license.txt`} target="_blank" rel="noreferrer">{t.credit} ↗</a>
           </div>
         </dialog>
-        <div className="explorer__tools">
-          <button type="button" aria-haspopup="dialog" onClick={() => {
-            resetTrial();
-            info.current.showModal();
-          }}>{t.model}
-            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v5M8 4v1.5"/></svg>
-          </button>
-          <button type="button" className="explorer__pause" onClick={() => {
-            if (trial !== null) resetTrial();
-            setPaused(!paused);
-          }} aria-label={paused ? t.play : t.pause}
-            title={paused ? t.play : t.pause}>
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path fill="currentColor" d={paused ? "M5 3 17 10 5 17Z" : "M5 4h3v12H5zm7 0h3v12h-3z"} />
-            </svg>
-          </button>
-        </div>
         <button type="button" className="explorer__surface" aria-label={hint}
           onPointerMove={event => {
             if (event.pointerType === "touch") return;
@@ -331,15 +313,14 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
           </span>}
         </button>
         <button className="explorer__hint" type="button" onClick={() => interact(null)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10 10 20 14 15 15 14 20Z M4 4l2 2m4-4v3M2 10h3m9-4 2-2M6 14l-2 2"/>
-          </svg>
           <span role="status">{count ? count + " · " : ""}{hint}</span>
         </button>
       </section>
       <div className="topics" role="group" aria-label={t.model}>
         {t.topics.map((name, i) => (
-          <button key={i} type="button" aria-pressed={topic === i} onClick={() => choose(i)}>
+          <button key={i} type="button" aria-pressed={topic === i}
+            aria-haspopup={topic === i ? "dialog" : undefined}
+            title={topic === i ? t.questions[i] : undefined} onClick={() => choose(i)}>
             <TopicMark index={i} />
             <span>{name}<small>{t.questions[i]}</small></span>
           </button>
