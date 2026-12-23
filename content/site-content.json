@@ -47,11 +47,11 @@
         "contact": "Contact"
       },
       "hero": {
-        "kicker": "Brain State Dynamics Lab",
-        "title1": "Understanding and controlling brain states",
-        "title2": "to shape perception and behavior",
-        "body": "The brain is not static. It constantly fluctuates between dynamic states that shape how we perceive, think, and act. At BSD Lab, we investigate how intrinsic brain states, especially neural oscillations, govern information processing across cortical networks and enable real-time, closed-loop interaction with the brain.",
-        "ctaPrimary": "Join Us",
+        "kicker": "South China Normal University",
+        "title1": "Brain State",
+        "title2": "Dynamics Lab",
+        "body": "How do we anticipate the next beat? We study how brain activity travels across the cortex and whether closed-loop stimulation can change what we perceive.",
+        "ctaPrimary": "Join us",
         "ctaSecondary": "Publications"
       },
       "what": {
@@ -132,12 +132,12 @@
         "contact": "联系我们"
       },
       "hero": {
-        "kicker": "Brain State Dynamics Lab",
+        "kicker": "华南师范大学",
         "title1": "BSD Lab",
-        "title2": "脑状态动力学",
-        "body": "探索意识与感知的神经机制，推动下一代脑机接口技术发展。",
-        "ctaPrimary": "探索研究",
-        "ctaSecondary": "最新论文"
+        "title2": "脑状态动力学实验室",
+        "body": "大脑如何预判下一拍？我们研究神经活动如何在皮层上传播，以及闭环刺激能否改变感知。",
+        "ctaPrimary": "加入我们",
+        "ctaSecondary": "论文发表"
       },
       "what": {
         "title": "我们在做什么",

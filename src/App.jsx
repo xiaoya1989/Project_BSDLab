@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { BrainWaveLogo, BackgroundWave } from "./components/BrainWaveLogo";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { BrainWaveLogo } from "./components/BrainWaveLogo";
+import { WaveSky } from "./components/WaveSky";
+import { BrainExplorer } from "./components/BrainExplorer";
 import bibUrl from "../exported-references.bib?url";
 import annotationUrl from "../publications_annotation_template.csv?url";
 import publicationDoiOverrides from "./publication_doi_overrides.json";
@@ -10,6 +12,7 @@ import hanBiaoPhoto from "./assets/faculty/han-biao.jpg";
 import shenLuPhotoCrop from "./assets/faculty/shen-lu-crop.jpg";
 import { getPostBySlug, getPostsForLanguage } from "./lib/posts";
 
+const PublicationMeteors = lazy(() => import("./components/PublicationMeteors"));
 const MODE_CONTROL_KEY = "bsd-mode-control";
 const MANUAL_MODE_KEY = "bsd-manual-mode";
 const LAST_COORDS_KEY = "bsd-last-coords";
@@ -1263,7 +1266,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
       <div className="top-nav__right">
         <div
           className={`top-nav__links ${mobileMenuOpen ? "top-nav__links--open" : ""}`}
-          aria-label="Primary"
+          aria-label={lang === "zh" ? "主导航" : "Primary"}
         >
           <a
             href={links.home}
@@ -1288,7 +1291,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
           </a>
           <a
             href={links.contact}
-            className="nav-link"
+            className={navClass("/contact")}
             onClick={(event) => handleNavClick(event, links.contact)}
           >
             {ui.nav.contact}
@@ -1300,7 +1303,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
 
         <button
           className="top-nav__menu"
-          aria-label="Toggle navigation menu"
+          aria-label={lang === "zh" ? "切换导航菜单" : "Toggle navigation menu"}
           aria-expanded={mobileMenuOpen}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -1315,41 +1318,35 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
   );
 }
 
-function Hero({ mode, ui, links }) {
-  const isClassic = mode === "classic";
-
+function Hero({ mode, lang, ui, links }) {
+  const { kicker, title1, title2, body, ctaPrimary, ctaSecondary } = ui.hero;
   return (
-    <main className="hero">
+    <main className="hero" lang={lang}>
       <section className="hero__copy">
         <div className="hero__kicker">
           <div className="hero__line" />
-          <span>{ui.hero.kicker}</span>
+          <span>{kicker}</span>
         </div>
-
-        <h1>{ui.hero.title1}</h1>
-        <h2>{ui.hero.title2}</h2>
-
-        <p>{ui.hero.body}</p>
-
+        <h1>{title1} <em>{title2}</em></h1>
+        <p>{body}</p>
         <div className="hero__actions">
           <a href="#join" className="button button--primary">
-            {ui.hero.ctaPrimary}
+            {ctaPrimary}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6" /></svg>
           </a>
           <a href={links.publications} className="button button--ghost">
-            {ui.hero.ctaSecondary}
+            {ctaSecondary}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" /></svg>
           </a>
         </div>
       </section>
-
-      <section className="hero__visual" aria-label="BSD Lab hero graphic">
-        {isClassic ? <div className="hero__glow" /> : null}
-        <BrainWaveLogo
-          className="hero__logo"
-          maskId="hero-brain-mask"
-          showGlow={isClassic}
-          variant="hero"
-        />
-      </section>
+      <BrainExplorer
+        lang={lang}
+        dark={mode !== "classic"}
+        lectureHref={buildInternalHref("/news/zoefel-alamia-2026", lang)}
+        stimulationHref={buildInternalHref("/news/bci-direction-framing", lang)}
+      />
+      <WaveSky />
     </main>
   );
 }
@@ -1412,12 +1409,11 @@ function JoinUsSection({ ui }) {
       </div>
       <p className="join-note">{ui.join.note}</p>
       <p className="join-contact" id="join-contact">
-        <span className="join-contact__icon" aria-hidden="true">
-          ✉
-        </span>{" "}
-        Contact:{" "}
+        <span>
+          <span className="join-contact__icon" aria-hidden="true">✉</span>{" "}
+          {ui.nav.contact}
+        </span>
         <a href="mailto:biao.han@m.scnu.edu.cn">biao.han@m.scnu.edu.cn</a>
-        {" "}or{" "}
         <a href="mailto:lu.shen2013@gmail.com">lu.shen2013@gmail.com</a>
       </p>
     </section>
@@ -1623,15 +1619,6 @@ function PeopleSection() {
 
 function classifyPublicationType(item) {
   const venue = (item.venue || "").toLowerCase();
-  const url = (item.url || "").toLowerCase();
-  const doi = (item.doi || "").toLowerCase();
-
-  if (
-    venue === "elife" &&
-    (/reviewed-preprint/.test(url) || /elife\.\d+\.\d+$/.test(doi) || /elife\.\d+\.\d+/.test(doi))
-  ) {
-    return "preprint";
-  }
 
   if (/arxiv|biorxiv|preprint|reviewed preprint/.test(venue)) return "preprint";
   if (
@@ -1652,7 +1639,7 @@ function groupPublicationsByType(items) {
   };
 }
 
-function PublicationsPage({ items, ui, links }) {
+function PublicationsPage({ items, ui, links, lang }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
 
@@ -1710,6 +1697,9 @@ function PublicationsPage({ items, ui, links }) {
   return (
     <main className="publications-page publications-page--editorial">
       <section className="publications-archive-hero">
+        <Suspense fallback={<div className="meteors" aria-hidden="true" />}>
+          <PublicationMeteors lang={lang} />
+        </Suspense>
         <div className="hero__kicker publications-archive-hero__kicker">
           <div className="hero__line" />
           <span>{ui.publications.archives}</span>
@@ -1962,7 +1952,7 @@ function TeamPage({ ui, links }) {
   );
 }
 
-function Footer({ ui, links }) {
+function Footer({ ui, links, onNavigate }) {
   return (
     <footer className="site-footer" id="contact">
       <div className="site-footer__brand">
@@ -1974,9 +1964,9 @@ function Footer({ ui, links }) {
       </div>
 
       <div className="site-footer__links">
-        <a href={links.publications}>{ui.footer.publications}</a>
-        <a href={links.team}>{ui.footer.team}</a>
-        <a href={links.contact}>{ui.footer.contact}</a>
+        <a href={links.publications} onClick={(e) => onNavigate(e, links.publications)}>{ui.footer.publications}</a>
+        <a href={links.team} onClick={(e) => onNavigate(e, links.team)}>{ui.footer.team}</a>
+        <a href={links.contact} onClick={(e) => onNavigate(e, links.contact)}>{ui.footer.contact}</a>
       </div>
 
       <div className="site-footer__copyright">{ui.footer.copyright || "(c) 2026 Brain State Dynamics Lab. All rights reserved."}</div>
@@ -1987,12 +1977,19 @@ function Footer({ ui, links }) {
   );
 }
 
+function scrollToJoinContact() {
+  document.getElementById("join-contact")?.scrollIntoView({ block: "center" });
+}
+
 export default function App() {
   const refreshTimerRef = useRef(null);
-  const [modeControl, setModeControl] = useState("auto");
-  const [manualMode, setManualMode] = useState("classic");
+  const [modeControl] = useState(() => window.localStorage.getItem(MODE_CONTROL_KEY) === "manual" ? "manual" : "auto");
+  const [manualMode] = useState(() => {
+    const saved = window.localStorage.getItem(MANUAL_MODE_KEY);
+    return isKnownMode(saved) ? saved : "classic";
+  });
   const [autoMode, setAutoMode] = useState(() => getFallbackAutoMode(new Date()));
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(() => getLangFromUrl() || (window.localStorage.getItem(LANG_KEY) === "zh" ? "zh" : "en"));
   const [coords, setCoords] = useState(null);
   const [publications, setPublications] = useState([]);
   const [pathname, setPathname] = useState(() => getRouteFromHash());
@@ -2009,21 +2006,6 @@ export default function App() {
   );
 
   useEffect(() => {
-    const urlLang = getLangFromUrl();
-    if (urlLang) {
-      setLang(urlLang);
-    }
-
-    const savedControl = window.localStorage.getItem(MODE_CONTROL_KEY);
-    if (savedControl === "auto" || savedControl === "manual") {
-      setModeControl(savedControl);
-    }
-
-    const savedManual = window.localStorage.getItem(MANUAL_MODE_KEY);
-    if (isKnownMode(savedManual)) {
-      setManualMode(savedManual);
-    }
-
     const savedCoordsRaw = window.localStorage.getItem(LAST_COORDS_KEY);
     if (savedCoordsRaw) {
       try {
@@ -2034,11 +2016,6 @@ export default function App() {
       } catch {
         // Ignore invalid cache and continue.
       }
-    }
-
-    const savedLang = window.localStorage.getItem(LANG_KEY);
-    if (!urlLang && (savedLang === "en" || savedLang === "zh")) {
-      setLang(savedLang);
     }
   }, []);
 
@@ -2078,10 +2055,7 @@ export default function App() {
 
   useEffect(() => {
     if (pathname !== "/contact") return;
-    const timer = window.setTimeout(() => {
-      const target = document.getElementById("join-contact");
-      target?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 60);
+    const timer = window.setTimeout(scrollToJoinContact, 60);
     return () => window.clearTimeout(timer);
   }, [pathname, lang]);
 
@@ -2244,13 +2218,6 @@ export default function App() {
     });
   };
 
-  const scrollToJoinContact = () => {
-    const target = document.getElementById("join-contact");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
-
   const routeFromHref = (href) => {
     try {
       const hash = new URL(href, window.location.href).hash.replace(/^#/, "");
@@ -2276,19 +2243,16 @@ export default function App() {
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (current === href) {
       if (nextRoute === "/contact") scrollToJoinContact();
+      else window.scrollTo({ top: 0 });
       return;
     }
     window.history.pushState({}, "", href);
     setPathname(getRouteFromHash());
-    if (nextRoute === "/contact") {
-      window.setTimeout(scrollToJoinContact, 60);
-    }
+    if (nextRoute !== "/contact") window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
-    <div className="site-shell" data-mode={mode} data-lang={lang}>
-      <BackgroundWave className="background-wave background-wave--top" variant="fill" />
-      <BackgroundWave className="background-wave background-wave--bottom" variant="stroke" />
+    <div className="site-shell" data-mode={mode} data-lang={lang} lang={lang}>
       <Header
         pathname={pathname}
         lang={lang}
@@ -2298,20 +2262,21 @@ export default function App() {
         links={links}
       />
         {isPublicationsPage ? (
-          <PublicationsPage items={publications} ui={ui} links={links} />
+          <PublicationsPage items={publications} ui={ui} links={links} lang={lang} />
         ) : isTeamPage ? (
           <TeamPage ui={ui} links={links} />
         ) : isNewsPage ? (
           <NewsPage post={currentPost} lang={lang} onNavigate={handleNavigate} />
         ) : (
           <>
-            <Hero mode={mode} ui={ui} links={links} />
+            <Hero mode={mode} lang={lang} ui={ui} links={links} />
             <UpdatesSection ui={ui} lang={lang} onNavigate={handleNavigate} posts={posts} />
             <WhatWeDoSection ui={ui} />
             <JoinUsSection ui={ui} />
           </>
         )}
-      <Footer ui={ui} links={links} />
+      <Footer ui={ui} links={links} onNavigate={handleNavigate} />
+      {(isPublicationsPage || isTeamPage || isNewsPage) && <WaveSky key={pathname} compact />}
     </div>
   );
 }

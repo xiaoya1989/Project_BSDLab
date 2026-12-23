@@ -1,0 +1,249 @@
+.meteors button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.meteors__sky {
+  position: absolute;
+  inset: 0 -12px 34px;
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, black 84%, transparent), linear-gradient(transparent, black 14%);
+  mask-composite: intersect;
+}
+
+.meteors__flight {
+  position: absolute;
+  inset: 0;
+  transform: translate(39%, 56%);
+  animation: shooting-star 4.8s linear infinite;
+  animation-play-state: var(--flight-state, running);
+  --starlight: #acfcf6;
+  --angle: -15deg;
+}
+
+.meteors__flight[data-index="1"] { --starlight: #d7bfff; --angle: -9deg; --from: 38%; }
+.meteors__flight[data-index="2"] { --starlight: #b3d4ff; --angle: -18deg; --from: 13%; }
+.meteors__flight[data-index="3"] { --starlight: #fff2d4; --angle: -12deg; --from: 26%; }
+
+@keyframes shooting-star {
+  0% { transform: translate(86%, var(--from, 20%)); opacity: .24; }
+  12%, 82% { opacity: 1; }
+  100% { transform: translate(7%, 80%); opacity: .14; }
+}
+
+.meteors[data-paused="true"],
+.meteors:has(.meteor:focus-visible, .meteors__hint:focus-visible) {
+  --flight-state: paused;
+}
+
+@media (hover: hover) {
+  .meteors:has(.meteor:hover, .meteors__hint:hover) {
+    --flight-state: paused;
+  }
+}
+
+/* The whole luminous streak, including a 48px area around its head, is a target. */
+.meteor {
+  display: block;
+  width: clamp(136px, 16vw, 230px);
+  height: 48px;
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  pointer-events: auto;
+  transform-origin: 24px center;
+  transform: rotate(var(--angle));
+  color: white;
+  border-radius: 24px;
+}
+
+.meteor svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(closest-side, var(--starlight), #b3f6ff30 43%, transparent);
+  filter: drop-shadow(0 0 8px var(--starlight));
+  transition: transform .22s;
+}
+
+.meteor:hover svg, .meteor:focus-visible svg {
+  transform: scale(1.24) rotate(15deg);
+}
+
+.meteor__trail, .meteor__trail::before, .meteor__trail::after {
+  position: absolute;
+  background: linear-gradient(90deg, white, var(--starlight) 22%, transparent);
+}
+
+.meteor__trail {
+  inset: 23px 0 23px 24px;
+}
+
+.meteor__trail::before {
+  content: "";
+  inset: -4px 0;
+  filter: blur(4px);
+  opacity: .6;
+}
+
+.meteor__trail::after {
+  content: "";
+  left: 0;
+  width: 2px;
+  height: 2px;
+  color: var(--starlight);
+  box-shadow: 12px 3px, 19px -4px, 33px 5px 1px, 51px -3px, 68px 4px, 84px -6px 1px, 102px 2px;
+  animation: stardust 1.3s ease-out infinite;
+  animation-play-state: var(--flight-state, running);
+}
+
+@keyframes stardust {
+  from { opacity: 0; }
+  28% { opacity: .92; }
+  to { opacity: 0; transform: translate(40px, -1px); }
+}
+
+.meteors__tools, .meteor-paper__header, .meteor-paper__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meteors__tools {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--muted);
+}
+
+.meteors__hint {
+  font-size: .84rem;
+  letter-spacing: .02em;
+  min-height: 44px;
+  text-shadow: 0 1px 6px var(--paper);
+}
+
+.meteors__pause {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+}
+
+.meteors__pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+.meteors__tools button:hover, .meteor-paper button:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+.meteor-paper {
+  margin: auto;
+  width: min(560px, 100% - 32px);
+  max-height: 90svh;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top right, var(--sky), transparent 78%), var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  box-shadow: 0 20px 80px #01071466;
+}
+
+.meteor-paper::backdrop {
+  background: rgba(3, 10, 24, .66);
+  backdrop-filter: blur(7px);
+}
+
+.meteor-paper__body {
+  padding: clamp(18px, 4vw, 36px);
+}
+
+.meteor-paper__header {
+  justify-content: space-between;
+  margin: -8px -8px 18px 0;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meteor-paper button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+}
+
+.meteor-paper svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.meteor-paper__journal, .meteor-paper__footer a {
+  font-size: .92rem;
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.meteor-paper h2 {
+  margin: 12px 0;
+  font: 400 clamp(1.42rem, 3.6vw, 1.9rem)/1.22 Newsreader, "Times New Roman", serif;
+  text-wrap: pretty;
+}
+
+.meteor-paper__authors {
+  color: var(--subtle);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.meteor-paper__authors strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.meteor-paper__body > div p {
+  font-size: 1rem;
+  margin: 24px 0;
+  max-width: none;
+}
+
+.meteor-paper__footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  gap: 8px;
+}
+
+.meteor-paper__footer a {
+  margin-right: auto;
+  padding: 10px 0;
+}
+
+.meteor-paper__footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .meteors__tools { gap: 6px; }
+  .meteors__hint { font-size: .76rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteors__pause { display: none; }
+}
