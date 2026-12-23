@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { BrainWaveLogo } from "./components/BrainWaveLogo";
 import { WaveSky } from "./components/WaveSky";
 import { BrainExplorer } from "./components/BrainExplorer";
@@ -12,6 +12,7 @@ import hanBiaoPhoto from "./assets/faculty/han-biao.jpg";
 import shenLuPhotoCrop from "./assets/faculty/shen-lu-crop.jpg";
 import { getPostBySlug, getPostsForLanguage } from "./lib/posts";
 
+const PublicationMeteors = lazy(() => import("./components/PublicationMeteors"));
 const MODE_CONTROL_KEY = "bsd-mode-control";
 const MANUAL_MODE_KEY = "bsd-manual-mode";
 const LAST_COORDS_KEY = "bsd-last-coords";
@@ -1638,7 +1639,7 @@ function groupPublicationsByType(items) {
   };
 }
 
-function PublicationsPage({ items, ui, links }) {
+function PublicationsPage({ items, ui, links, lang }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
 
@@ -1696,6 +1697,9 @@ function PublicationsPage({ items, ui, links }) {
   return (
     <main className="publications-page publications-page--editorial">
       <section className="publications-archive-hero">
+        <Suspense fallback={<div className="meteors" aria-hidden="true" />}>
+          <PublicationMeteors lang={lang} />
+        </Suspense>
         <div className="hero__kicker publications-archive-hero__kicker">
           <div className="hero__line" />
           <span>{ui.publications.archives}</span>
@@ -2258,7 +2262,7 @@ export default function App() {
         links={links}
       />
         {isPublicationsPage ? (
-          <PublicationsPage items={publications} ui={ui} links={links} />
+          <PublicationsPage items={publications} ui={ui} links={links} lang={lang} />
         ) : isTeamPage ? (
           <TeamPage ui={ui} links={links} />
         ) : isNewsPage ? (
@@ -2272,7 +2276,7 @@ export default function App() {
           </>
         )}
       <Footer ui={ui} links={links} onNavigate={handleNavigate} />
-      {(isPublicationsPage || isTeamPage || isNewsPage) && <WaveSky compact />}
+      {(isPublicationsPage || isTeamPage || isNewsPage) && <WaveSky key={pathname} compact />}
     </div>
   );
 }

@@ -22,7 +22,7 @@ export function WaveSky({ compact = false }) {
   return (
     <>
       <canvas ref={ref} className={compact ? "wave-sky wave-sky--banner" : "wave-sky"} aria-hidden="true" />
-      {!compact && <canvas ref={ripples} className="wave-ripples" aria-hidden="true" />}
+      <canvas ref={ripples} className="wave-ripples" aria-hidden="true" />
     </>
   );
 }

@@ -1,9 +1,11 @@
 const lifetime = 2100;
 
-// Listen on the hero and leave both canvases behind the content. Links,
-// text selection and the cortical model keep their own pointer behaviour.
+const controls = "button, a, nav, dialog, select, input, textarea, label, img, video, [contenteditable]";
+
+// The banner and hero sit behind the content, so listen on their container.
+// The banner's container spans the whole page. Limit taps to the visible sky.
 export function enableRipples(sky, overlay, { horizon, depth, scale }) {
-  const hero = sky.parentElement;
+  const host = sky.parentElement;
   const ctx = overlay.getContext("2d");
   if (!ctx) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,7 +14,7 @@ export function enableRipples(sky, overlay, { horizon, depth, scale }) {
   let drops = [];
 
   function press(event) {
-    down = event.isPrimary && event.button === 0 && !event.target.closest("button,a,dialog")
+    down = event.isPrimary && event.button === 0 && !event.target.closest(controls)
       ? event : null;
   }
 
@@ -20,12 +22,13 @@ export function enableRipples(sky, overlay, { horizon, depth, scale }) {
     const start = down;
     down = null;
     if (!start || start.pointerId !== event.pointerId || event.button !== 0 || motion.matches ||
-      event.target.closest("button,a,dialog") ||
+      event.target.closest(controls) ||
       Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) > 9) return;
 
     const bounds = sky.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
+    if (x < 0 || x >= bounds.width || y < 0 || y >= bounds.height) return;
     const sea = y >= horizon - depth * .32 - 10;
     if (sea && !moveWater) moveWater = cacheSurface(sky, horizon, depth, scale);
     if (drops.length >= 6) drops.shift();
@@ -56,11 +59,11 @@ export function enableRipples(sky, overlay, { horizon, depth, scale }) {
     frame = drops.length ? requestAnimationFrame(draw) : null;
   }
 
-  hero.addEventListener("pointerdown", press);
-  hero.addEventListener("pointerup", release);
+  host.addEventListener("pointerdown", press);
+  host.addEventListener("pointerup", release);
   return () => {
-    hero.removeEventListener("pointerdown", press);
-    hero.removeEventListener("pointerup", release);
+    host.removeEventListener("pointerdown", press);
+    host.removeEventListener("pointerup", release);
     if (frame) cancelAnimationFrame(frame);
     ctx.clearRect(0, 0, overlay.width / scale, overlay.height / scale);
   };
