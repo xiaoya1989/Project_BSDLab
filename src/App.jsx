@@ -1617,15 +1617,6 @@ function PeopleSection() {
 
 function classifyPublicationType(item) {
   const venue = (item.venue || "").toLowerCase();
-  const url = (item.url || "").toLowerCase();
-  const doi = (item.doi || "").toLowerCase();
-
-  if (
-    venue === "elife" &&
-    (/reviewed-preprint/.test(url) || /elife\.\d+\.\d+$/.test(doi) || /elife\.\d+\.\d+/.test(doi))
-  ) {
-    return "preprint";
-  }
 
   if (/arxiv|biorxiv|preprint|reviewed preprint/.test(venue)) return "preprint";
   if (
