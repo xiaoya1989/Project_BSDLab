@@ -1,5 +1,16 @@
 // The display asset contains shaded contours sampled from the left fsaverage5
 // surface. See public/cortex-license.txt. All activity below is illustrative.
+// The model and its trace use the same phase colours, even without WebGL.
+const ice = [149, 242, 246];
+const pearl = [209, 187, 255];
+const peak = [255, 179, 133];
+const trough = [90, 242, 211];
+
+export function signalColor(topic, pulse) {
+  if (pulse) return pulse.trough ? trough : peak;
+  return topic === 2 ? pearl : ice;
+}
+
 const vertex = `
   attribute vec4 point;
   uniform vec2 angle, cursor, origin;
@@ -45,9 +56,21 @@ const vertex = `
     p.xy += delta*.25*focus;
     float signal = clamp(crest + impulse*1.8 + focus*.8, 0., 1.);
     float depth = smoothstep(-30., 27., p.z);
-    float shade = (.18 + point.w*1.7) * (.4+.6*depth);
-    tint = vec4(mix(ink, accent, signal), min(.97, shade*(.78+.32*signal)+.32*impulse));
-    gl_PointSize = max(1., size*(1.1+.48*depth+.54*signal+1.4*impulse));
+    float shade = (.12 + point.w*1.7) * (.3+.7*depth);
+    // A sparse fringe of drifting points breaks up the silhouette while
+    // the denser contours retain the folds of the cortical surface.
+    float seed = fract(sin(dot(point.xyz, vec3(28.3, 74.5, 3.1))) * 4381.2);
+    float dust = smoothstep(.92, 1., seed);
+    float shimmer = .5+.5*sin(1.7*time + 136.*seed);
+    p.xy += dust * vec2(cos(520.*seed + .21*time), sin(364.*seed + .3*time)) * (5.+6.*shimmer);
+    float violet = smoothstep(-26., 62., p.y-.21*p.x);
+    vec3 base = mix(ink, vec3(.78,.65,1.), violet);
+    vec3 light = mix(base, accent, signal);
+    float glint = smoothstep(.82, 1., seed)*shimmer;
+    light = mix(light, vec3(.98,1.,1.), (.38*glint + .24*point.w)*(1.-impulse));
+    float alpha = min(.97, shade*(.66+.40*signal) + .32*impulse + .2*glint);
+    tint = vec4(light, alpha * (1.-.54*dust));
+    gl_PointSize = max(1., size*(1.04+.48*depth+.53*signal+1.1*impulse+1.35*glint));
     gl_Position = vec4(p.xy / vec2(102., -75.), 0., 1.);
   }
 `;
@@ -108,7 +131,7 @@ export function createCortex(canvas, buffer) {
   }
 
   return {
-    draw({ x, y, hover, time, origin, start, pulse, topic, beat, dark, scroll }) {
+    draw({ x, y, hover, time, origin, start, pulse, topic, beat, dark, scroll, accent }) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uniforms.angle, .12 + .06*Math.sin(time*.55) + hover*x*.0035 + scroll*.48, -.17 + hover*y*.003);
@@ -121,10 +144,8 @@ export function createCortex(canvas, buffer) {
       if (pulse) gl.uniform4f(uniforms.pulse, pulse.range, pulse.radius, pulse.strength, pulse.flash);
       gl.uniform1f(uniforms.beat, beat);
       gl.uniform1i(uniforms.topic, topic);
-      gl.uniform3fv(uniforms.ink, dark ? [.77, .88, .88] : [.10, .22, .24]);
-      const accent = pulse?.trough ? (dark ? [.36, .9, .83] : [0, .46, .52])
-        : (dark ? [1, .62, .32] : [.91, .31, .09]);
-      gl.uniform3fv(uniforms.accent, accent);
+      gl.uniform3fv(uniforms.ink, dark ? [.58, .68, .99] : [.55, .72, 1.]);
+      gl.uniform3f(uniforms.accent, accent[0]/255, accent[1]/255, accent[2]/255);
       gl.drawArrays(gl.POINTS, 0, buffer.byteLength / 4);
     },
     dispose() {

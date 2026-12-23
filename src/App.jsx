@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BrainWaveLogo, BackgroundWave } from "./components/BrainWaveLogo";
+import { BrainWaveLogo } from "./components/BrainWaveLogo";
+import { WaveSky } from "./components/WaveSky";
 import { BrainExplorer } from "./components/BrainExplorer";
 import bibUrl from "../exported-references.bib?url";
 import annotationUrl from "../publications_annotation_template.csv?url";
@@ -1264,7 +1265,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
       <div className="top-nav__right">
         <div
           className={`top-nav__links ${mobileMenuOpen ? "top-nav__links--open" : ""}`}
-          aria-label="Primary"
+          aria-label={lang === "zh" ? "主导航" : "Primary"}
         >
           <a
             href={links.home}
@@ -1289,7 +1290,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
           </a>
           <a
             href={links.contact}
-            className="nav-link"
+            className={navClass("/contact")}
             onClick={(event) => handleNavClick(event, links.contact)}
           >
             {ui.nav.contact}
@@ -1301,7 +1302,7 @@ function Header({ pathname, lang, onToggleLang, onNavigate, ui, links }) {
 
         <button
           className="top-nav__menu"
-          aria-label="Toggle navigation menu"
+          aria-label={lang === "zh" ? "切换导航菜单" : "Toggle navigation menu"}
           aria-expanded={mobileMenuOpen}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -1344,6 +1345,7 @@ function Hero({ mode, lang, ui, links }) {
         lectureHref={buildInternalHref("/news/zoefel-alamia-2026", lang)}
         stimulationHref={buildInternalHref("/news/bci-direction-framing", lang)}
       />
+      <WaveSky />
     </main>
   );
 }
@@ -1406,12 +1408,11 @@ function JoinUsSection({ ui }) {
       </div>
       <p className="join-note">{ui.join.note}</p>
       <p className="join-contact" id="join-contact">
-        <span className="join-contact__icon" aria-hidden="true">
-          ✉
-        </span>{" "}
-        Contact:{" "}
+        <span>
+          <span className="join-contact__icon" aria-hidden="true">✉</span>{" "}
+          {ui.nav.contact}
+        </span>
         <a href="mailto:biao.han@m.scnu.edu.cn">biao.han@m.scnu.edu.cn</a>
-        {" "}or{" "}
         <a href="mailto:lu.shen2013@gmail.com">lu.shen2013@gmail.com</a>
       </p>
     </section>
@@ -1947,7 +1948,7 @@ function TeamPage({ ui, links }) {
   );
 }
 
-function Footer({ ui, links }) {
+function Footer({ ui, links, onNavigate }) {
   return (
     <footer className="site-footer" id="contact">
       <div className="site-footer__brand">
@@ -1959,9 +1960,9 @@ function Footer({ ui, links }) {
       </div>
 
       <div className="site-footer__links">
-        <a href={links.publications}>{ui.footer.publications}</a>
-        <a href={links.team}>{ui.footer.team}</a>
-        <a href={links.contact}>{ui.footer.contact}</a>
+        <a href={links.publications} onClick={(e) => onNavigate(e, links.publications)}>{ui.footer.publications}</a>
+        <a href={links.team} onClick={(e) => onNavigate(e, links.team)}>{ui.footer.team}</a>
+        <a href={links.contact} onClick={(e) => onNavigate(e, links.contact)}>{ui.footer.contact}</a>
       </div>
 
       <div className="site-footer__copyright">{ui.footer.copyright || "(c) 2026 Brain State Dynamics Lab. All rights reserved."}</div>
@@ -1970,6 +1971,10 @@ function Footer({ ui, links }) {
       </div>
     </footer>
   );
+}
+
+function scrollToJoinContact() {
+  document.getElementById("join-contact")?.scrollIntoView({ block: "center" });
 }
 
 export default function App() {
@@ -2046,10 +2051,7 @@ export default function App() {
 
   useEffect(() => {
     if (pathname !== "/contact") return;
-    const timer = window.setTimeout(() => {
-      const target = document.getElementById("join-contact");
-      target?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 60);
+    const timer = window.setTimeout(scrollToJoinContact, 60);
     return () => window.clearTimeout(timer);
   }, [pathname, lang]);
 
@@ -2212,13 +2214,6 @@ export default function App() {
     });
   };
 
-  const scrollToJoinContact = () => {
-    const target = document.getElementById("join-contact");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
-
   const routeFromHref = (href) => {
     try {
       const hash = new URL(href, window.location.href).hash.replace(/^#/, "");
@@ -2244,19 +2239,16 @@ export default function App() {
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (current === href) {
       if (nextRoute === "/contact") scrollToJoinContact();
+      else window.scrollTo({ top: 0 });
       return;
     }
     window.history.pushState({}, "", href);
     setPathname(getRouteFromHash());
-    if (nextRoute === "/contact") {
-      window.setTimeout(scrollToJoinContact, 60);
-    }
+    if (nextRoute !== "/contact") window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
-    <div className="site-shell" data-mode={mode} data-lang={lang}>
-      <BackgroundWave className="background-wave background-wave--top" variant="fill" />
-      <BackgroundWave className="background-wave background-wave--bottom" variant="stroke" />
+    <div className="site-shell" data-mode={mode} data-lang={lang} lang={lang}>
       <Header
         pathname={pathname}
         lang={lang}
@@ -2279,7 +2271,8 @@ export default function App() {
             <JoinUsSection ui={ui} />
           </>
         )}
-      <Footer ui={ui} links={links} />
+      <Footer ui={ui} links={links} onNavigate={handleNavigate} />
+      {(isPublicationsPage || isTeamPage || isNewsPage) && <WaveSky compact />}
     </div>
   );
 }

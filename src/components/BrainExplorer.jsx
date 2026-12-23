@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createCortex } from "./cortex";
+import { createCortex, signalColor } from "./cortex";
 
 const copy = {
   en: {
@@ -33,7 +33,7 @@ const copy = {
     questions: ["脑活动如何在皮层上传播？", "在哪个时刻施加脉冲？", "你能预判下一拍吗？"],
     model: "互动示意",
     notes: [
-      "行波经过时，相邻位置会先后到达波峰。轻点任意位置，跟着橙色波峰，看它如何从指尖向外传播。",
+      "行波经过时，相邻位置会先后到达波峰。轻点任意位置，跟着亮起的波峰，看它如何从指尖向外传播。",
       "在闭环刺激中，系统根据信号选择刺激时机。轻点画面切换相位，观察光环从刺激点向外扩散。波峰触发的橙色光环传得更远，波谷触发的青色光环只在附近传播。传播范围仅作示意，不代表实际的生理效应。",
       "前三拍间隔相同，第四拍会留空。试着在你预期它出现的那一刻点按。时间差只在你的设备上计算，不会上传。",
     ],
@@ -231,7 +231,7 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
         ? Math.exp(-(elapsed % interval) / 180) : 0;
       const scroll = paused ? 0 : Math.min(1, window.scrollY / window.innerHeight);
       const pulse = topic === 1 ? pulseAt(state.time - state.start, target) : null;
-      const model = { ...state, topic, dark, pulse, origin, beat, scroll };
+      const model = { ...state, topic, dark, pulse, origin, beat, scroll, accent: signalColor(topic, pulse) };
       renderer.current?.draw(model);
       // Avoid clearing a transparent full-size overlay on every idle frame.
       const showTrace = !ready || topic === 1 || (topic === 0 && state.time - state.start < 2.9);
@@ -350,14 +350,14 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
 }
 
 // A trace also provides a lightweight version of each interaction without WebGL.
-function drawTrace(canvas, { time, dark, start, origin, pulse, topic, beat }, ready) {
+function drawTrace(canvas, { time, start, origin, pulse, topic, beat, accent: rgb }, ready) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const scale = canvas.width / 612;
   ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
   ctx.clearRect(-306, -225, 612, 450);
-  const ink = dark ? "#c8dfda" : "#284a46";
-  const accent = pulse?.trough ? (dark ? "#63e1d3" : "#007b83") : (dark ? "#ffab68" : "#cb5228");
+  const ink = "#c3d9ff";
+  const accent = `rgb(${rgb.join(",")})`;
   const age = time - start;
   if (!ready || topic === 1) {
     const center = ready ? 196 : 0;
