@@ -31,7 +31,6 @@ const papers = [
 export default function PublicationMeteors({ lang }) {
   const dialog = useRef(null);
   const [selected, setSelected] = useState(null);
-  const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (selected !== null && !dialog.current.open) dialog.current.showModal();
   }, [selected]);
@@ -40,16 +39,13 @@ export default function PublicationMeteors({ lang }) {
   const zh = lang === "zh";
   const paper = papers[selected];
   const label = zh ? "代表作" : "Selected papers";
-  const toggle = paused
-    ? (zh ? "继续流星动画" : "Play shooting stars")
-    : (zh ? "暂停流星动画" : "Pause shooting stars");
 
   function turn(direction) {
     setSelected(index => (index + direction + papers.length) % papers.length);
   }
 
   return (
-    <div className="meteors" data-paused={paused || !!paper}>
+    <div className="meteors" data-paused={!!paper}>
       <div className="meteors__sky">
         {papers.map(({ doi, record }, index) => (
           <div key={doi} className="meteors__flight" data-index={index}
@@ -65,17 +61,9 @@ export default function PublicationMeteors({ lang }) {
           </div>
         ))}
       </div>
-      <div className="meteors__tools">
-        <button type="button" className="meteors__hint" onClick={() => setSelected(0)} aria-haspopup="dialog">
-          {zh ? "点击流星，查看代表作" : "Catch a star to read a paper"}
-        </button>
-        <button type="button" className="meteors__pause" aria-label={toggle}
-          title={toggle} onClick={() => setPaused(value => !value)}>
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d={paused ? "M5 3 17 10 5 17Z" : "M5 4h3v12H5zm7 0h3v12h-3z"} />
-          </svg>
-        </button>
-      </div>
+      <button type="button" className="meteors__hint" onClick={() => setSelected(0)} aria-haspopup="dialog">
+        {zh ? "点击流星，查看代表作" : "Catch a star to read a paper"}
+      </button>
       <dialog ref={dialog} className="meteor-paper" aria-labelledby="meteor-title"
         onClose={() => setSelected(null)}
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
