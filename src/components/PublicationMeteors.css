@@ -106,41 +106,24 @@
   to { opacity: 0; transform: translate(40px, -1px); }
 }
 
-.meteors__tools, .meteor-paper__header, .meteor-paper__footer {
+.meteor-paper__header, .meteor-paper__footer {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.meteors__tools {
+.meteors__hint {
   position: absolute;
   right: 0;
   bottom: 0;
   color: var(--muted);
-}
-
-.meteors__hint {
   font-size: .84rem;
   letter-spacing: .02em;
   min-height: 44px;
   text-shadow: 0 1px 6px var(--paper);
 }
 
-.meteors__pause {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--rule);
-}
-
-.meteors__pause svg {
-  width: 16px;
-  height: 16px;
-}
-
-.meteors__tools button:hover, .meteor-paper button:hover {
+.meteors__hint:hover, .meteor-paper button:hover {
   color: var(--signal);
   border-color: var(--signal);
 }
@@ -240,12 +223,10 @@
 }
 
 @media (max-width: 767px) {
-  .meteors__tools { gap: 6px; }
   .meteors__hint { font-size: .76rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .meteors__pause { display: none; }
   .meteors__flight { transform: translate(12%, 60%); }
   .meteors__flight[data-index="1"] { transform: translate(34%, 28%); }
   .meteors__flight[data-index="2"] { transform: translate(56%, 66%); }
