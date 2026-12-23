@@ -6,7 +6,7 @@
     "authors": "Yanni Zhang, Xiangshu Hu, Qinghua Tan, Kaihui Li, Biao Han, Lu Shen",
     "venue": "Communications Biology",
     "year": 2026,
-    "url": "https://www.nature.com/articles/s42003-026-11359-6"
+    "url": "https://www.nature.com/articles/s42003-026-11359-6.pdf"
   },
   {
     "title": "Instantaneous Beta Frequency Regulates Self-Generated Timing in Humans",
@@ -15,7 +15,7 @@
     "authors": "Yitong Zeng, Xiangshu Hu, Zhenyi Hu, Jia Li, Qianyi Wu, Lu Shen, Biao Han",
     "venue": "bioRxiv",
     "year": 2026,
-    "url": "https://www.biorxiv.org/content/10.64898/2026.03.10.710730v1.full"
+    "url": "https://www.biorxiv.org/content/biorxiv/early/2026/03/12/2026.03.10.710730.full.pdf"
   },
   {
     "title": "Decreased top-down attention modulation and compensatory recruitment of perception representation in vigilance performance after sleep deprivation",
@@ -42,7 +42,7 @@
     "authors": "Mengting Xu, Biao Han, Qi Chen, Lu Shen",
     "venue": "eLife",
     "year": 2025,
-    "url": "https://elifesciences.org/reviewed-preprints/105531"
+    "url": "/papers/elife.105531.1.pdf"
   },
   {
     "title": "Superior Attentional Efficiency of Auditory Cue via the Ventral Auditory-thalamic Pathway.",
@@ -60,7 +60,7 @@
     "authors": "Jing Yang, Lu Shen, Qiting Long, Wenjie Li, Wei Zhang, Qi Chen, Biao Han",
     "venue": "Cerebral Cortex",
     "year": 2024,
-    "url": "http://dx.doi.org/10.1093/cercor/bhad473"
+    "url": "https://biaohan.org/file/2024_CC.pdf"
   },
   {
     "title": "Task demands modulate pre-stimulus alpha frequency and sensory template during bistable apparent motion perception.",
@@ -69,7 +69,7 @@
     "authors": "Biao Han, Yanni Zhang, Lu Shen, Lei Mo, Qi Chen",
     "venue": "Cerebral Cortex",
     "year": 2023,
-    "url": "http://dx.doi.org/10.1093/cercor/bhac165"
+    "url": "https://biaohan.org/file/2022_CC.pdf"
   },
   {
     "title": "Prior knowledge uses prestimulus alpha band oscillations and persistent poststimulus neural templates for conscious perception.",
@@ -78,7 +78,7 @@
     "authors": "Lu Shen, Zehua Wu, Zhenzhu Yue, Bing Li, Qi Chen, Biao Han",
     "venue": "The Journal of Neuroscience",
     "year": 2023,
-    "url": "http://dx.doi.org/10.1523/JNEUROSCI.0263-23.2023"
+    "url": "https://biaohan.org/file/2023_JN.pdf"
   },
   {
     "title": "Pre-stimulus gamma power in human posteromedial cortex shows supra-modal mechanisms in predicting the amplitude and latency of task-induced suppression.",
@@ -87,7 +87,7 @@
     "authors": "Jie Ma, Lu Shen, Li Song, Qiang Guo, Josef Parvizi, Biao Han, Qi Chen",
     "venue": "Cerebral Cortex",
     "year": 2023,
-    "url": "http://dx.doi.org/10.1093/cercor/bhad083"
+    "url": "https://biaohan.org/file/2023_CC.pdf"
   },
   {
     "title": "Fate of the second task in dual-task interference is associated with sensory system interactions with default-mode network.",
@@ -96,7 +96,7 @@
     "authors": "Qifei Wang, Yuqian Yang, Ke Wang, Lu Shen, Qi Chen",
     "venue": "Cortex",
     "year": 2023,
-    "url": "https://linkinghub.elsevier.com/retrieve/pii/S0010945223001338"
+    "url": "https://juser.fz-juelich.de/record/1010195"
   },
   {
     "title": "Epileptogenicity of incomplete hippocampal inversion and hippocampal sclerosis in a case with periventricular nodular heterotopias",
@@ -123,7 +123,7 @@
     "authors": "Lu Shen, Biao Han, Floris P. de Lange",
     "venue": "The Journal of Neuroscience",
     "year": 2020,
-    "url": "http://dx.doi.org/10.1523/JNEUROSCI.0563-20.2020"
+    "url": "https://biaohan.org/file/2020_JN.pdf"
   },
   {
     "title": "Predictable tones elicit stimulus-specific suppression of evoked activity in auditory cortex",
@@ -141,6 +141,6 @@
     "authors": "Lu Shen, Biao Han, Lihan Chen, Qi Chen",
     "venue": "PLOS Biology",
     "year": 2019,
-    "url": "http://dx.plos.org/10.1371/journal.pbio.3000025"
+    "url": "/papers/journal.pbio.3000025.pdf"
   }
 ]
