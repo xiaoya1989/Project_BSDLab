@@ -8,7 +8,7 @@ const copy = {
     model: "Interactive model",
     notes: [
       "In a traveling wave, nearby points reach their peaks at slightly different times. Tap anywhere and follow the crest as it spreads from that point.",
-      "In closed-loop stimulation, a signal helps determine when to deliver a pulse. Tap to switch the simulated pulse between the peak and trough of the wave.",
+      "In closed-loop stimulation, a signal helps determine when to deliver a pulse. Here, an orange ring spreads outward at the peak and a teal ring contracts at the trough. These visual cues distinguish timing only. They do not predict how the brain will respond.",
       "Three evenly spaced beats set up an expectation. Tap when the silent fourth beat should occur. The difference is calculated on this device and is never uploaded.",
     ],
     lecture: "Read the lecture recap",
@@ -19,7 +19,7 @@ const copy = {
     pause: "Pause motion",
     play: "Play motion",
     wave: "Tap the brain to send a wave",
-    phase: ["Pulse at peak · Tap to switch to trough", "Pulse at trough · Tap to switch to peak"],
+    phase: ["Pulse at peak expands · Tap for trough", "Pulse at trough contracts · Tap for peak"],
     begin: "Tap to start. Watch three beats, then tap on four.",
     count: "Tap on the missing fourth beat",
     retry: "Tap to retry",
@@ -34,7 +34,7 @@ const copy = {
     model: "互动示意",
     notes: [
       "行波经过时，相邻位置会先后到达波峰。轻点任意位置，跟着橙色波峰，看它如何从指尖向外传播。",
-      "在闭环刺激中，系统根据正在变化的信号选择刺激时机。轻点画面，在波峰和波谷之间切换，观察模拟脉冲何时出现。",
+      "在闭环刺激中，系统根据信号选择刺激时机。这里用向外扩散的橙色光环表示波峰触发，用向内汇聚的青色光环表示波谷触发。颜色和方向仅用于区分触发时机，不代表实际的生理效应。",
       "前三拍间隔相同，第四拍会留空。试着在你预期它出现的那一刻点按。时间差只在你的设备上计算，不会上传。",
     ],
     lecture: "阅读讲座回顾",
@@ -45,7 +45,7 @@ const copy = {
     pause: "暂停动画",
     play: "播放动画",
     wave: "轻点大脑，让行波从指尖出发",
-    phase: ["波峰触发脉冲 · 轻点切换到波谷", "波谷触发脉冲 · 轻点切换到波峰"],
+    phase: ["波峰触发，向外扩散 · 轻点切换到波谷", "波谷触发，向内汇聚 · 轻点切换到波峰"],
     begin: "点按开始，看完三拍，在第四拍点一下",
     count: "在空缺的第四拍点一下",
     retry: "点按重试",
@@ -58,6 +58,20 @@ const copy = {
 
 const interval = 800;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Start each comparison at the selected extremum. Both renderers share the
+// same two-second cycle, including the frozen frame when motion is reduced.
+function pulseAt(elapsed, target) {
+  const age = elapsed % 2;
+  const progress = Math.min(1, age / 1.25);
+  return {
+    direction: target === 0 ? 1 : -1,
+    radius: 6 + 55 * (target === 0 ? progress : 1 - progress),
+    strength: 1 - progress ** 4,
+    flash: Math.exp(-age * 5),
+    phase: (age + target) * Math.PI,
+  };
+}
 
 function TopicMark({ index }) {
   return (
@@ -212,7 +226,8 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
       const beat = !paused && trial !== null && elapsed >= 0 && elapsed < 3 * interval
         ? Math.exp(-(elapsed % interval) / 180) : 0;
       const scroll = paused ? 0 : Math.min(1, window.scrollY / window.innerHeight);
-      const model = { ...state, topic, dark, target, origin, beat, scroll };
+      const pulse = topic === 1 ? pulseAt(state.time - state.start, target) : null;
+      const model = { ...state, topic, dark, pulse, origin, beat, scroll };
       renderer.current?.draw(model);
       // Avoid clearing a transparent full-size overlay on every idle frame.
       const showTrace = !ready || topic === 1 || (topic === 0 && state.time - state.start < 2.9);
@@ -233,7 +248,7 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
     if (index === topic) return;
     resetTrial();
     setTarget(0);
-    scene.current.start = -5;
+    scene.current.start = index === 1 ? scene.current.time : -5;
     setOrigin([0, 0]);
     setTopic(index);
   }
@@ -241,12 +256,12 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
   function interact(point) {
     const state = scene.current;
     if (topic === 0) {
-      setOrigin(point);
+      setOrigin(point ?? [0, 0]);
       state.start = state.time - (paused ? .55 : 0);
     } else if (topic === 1) {
-      setOrigin([point[0] * .75, point[1] * .7]);
-      if (paused) state.time = Math.floor(state.time / 2) * 2 + 1 - target;
-      setTarget(1 - target);
+      if (point) setOrigin([point[0] * .75, point[1] * .7]);
+      state.start = state.time;
+      setTarget(previous => 1 - previous);
     } else if (trial === null) {
       setTrial(performance.now() + 500);
       setResult(null);
@@ -304,14 +319,14 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
             Object.assign(scene.current, { cursorX: x, cursorY: y, over: true });
           }}
           onPointerLeave={() => { scene.current.over = false; }}
-          onClick={event => interact(event.detail ? position(event) : [0, 0])}>
+          onClick={event => interact(event.detail ? position(event) : null)}>
           <canvas ref={canvas} width={width} height={height} aria-hidden="true" />
           <canvas ref={trace} width={width} height={height} aria-hidden="true" />
           {topic === 2 && <span className="explorer__beats" aria-hidden="true">
             {[1, 2, 3, 4].map(i => <span key={i} data-active={count >= i}>{i === 4 ? "?" : i}</span>)}
           </span>}
         </button>
-        <button className="explorer__hint" type="button" onClick={() => interact([0, 0])}>
+        <button className="explorer__hint" type="button" onClick={() => interact(null)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10 10 20 14 15 15 14 20Z M4 4l2 2m4-4v3M2 10h3m9-4 2-2M6 14l-2 2"/>
           </svg>
@@ -331,45 +346,61 @@ export function BrainExplorer({ lang, dark, lectureHref, stimulationHref }) {
 }
 
 // A trace also provides a lightweight version of each interaction without WebGL.
-function drawTrace(canvas, { time, dark, start, origin, target, topic, beat }, ready) {
+function drawTrace(canvas, { time, dark, start, origin, pulse, topic, beat }, ready) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const scale = canvas.width / 612;
   ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
   ctx.clearRect(-306, -225, 612, 450);
   const ink = dark ? "#c8dfda" : "#284a46";
-  const accent = dark ? "#ffab68" : "#cb5228";
+  const accent = pulse?.direction === -1 ? (dark ? "#63e1d3" : "#007b83") : (dark ? "#ffab68" : "#cb5228");
   const age = time - start;
-  const phase = time * Math.PI;
-  const pulse = Math.exp(-((time - target + 2) % 2) * 3.6);
   if (!ready || topic === 1) {
     const center = ready ? 196 : 0;
     const length = ready ? 155 : 295;
     const height = ready ? 16 : 78;
     const lines = ready ? 1 : 36;
+    const radius = pulse ? pulse.radius * 3 * .88 : 0;
     for (let i = 0; i < lines; i++) {
       ctx.beginPath();
       ctx.strokeStyle = i % 4 ? ink : accent;
       ctx.lineWidth = ready ? 1.6 : .8;
       ctx.globalAlpha = ready ? .95 : .55;
       for (let x = -length; x < length; x += 2) {
-        let y = Math.cos(x*.05 - phase);
+        let y = pulse ? Math.cos(x * .05 - pulse.phase) : 0;
+        let spacing = 4;
+        if (pulse && !ready) {
+          // Vary the spacing without shifting the center trace off its marker.
+          const distance = (Math.abs(x) - radius) / 40;
+          spacing *= 1 + pulse.direction * .65 * pulse.strength * Math.exp(-distance * distance);
+        }
         if (topic === 0) y = Math.sin(x*.026 - time*1.6 + i*.1) + .6*Math.sin(Math.abs(x-origin[0]*3)*.05-age*5)*Math.max(0,1-age*.3);
         if (topic === 2) y = Math.cos(.025*x + i*.1) * (.5 + beat);
-        ctx.lineTo(x, center + (i - (lines - 1)/2)*4 - height*y*Math.cos(x/length*1.57));
+        ctx.lineTo(x, center + (i - (lines - 1)/2)*spacing - height*y*Math.cos(x/length*1.57));
       }
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    if (topic === 1) {
+    if (pulse) {
       ctx.strokeStyle = ctx.fillStyle = accent;
       ctx.beginPath();
       ctx.moveTo(0, center - height - 8);
       ctx.lineTo(0, center + height + 8);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(0, center - height*Math.cos(phase), 4+6*pulse, 0, Math.PI*2);
+      ctx.arc(0, center - height*Math.cos(pulse.phase), 4+6*pulse.flash, 0, Math.PI*2);
       ctx.fill();
+      if (pulse.strength > 0) {
+        // Match the scale and vertical offset of the cortical canvas.
+        const x = ready ? origin[0] * 3 * .88 : 0;
+        const y = ready ? origin[1] * 3 * .88 - 450 * .03 : 0;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.globalAlpha = .8 * pulse.strength;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
     }
   }
   if (topic === 0 && age < 2.9) {

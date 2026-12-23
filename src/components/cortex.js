@@ -3,7 +3,8 @@
 const vertex = `
   attribute vec4 point;
   uniform vec2 angle, cursor, origin;
-  uniform float size, time, hover, age, beat, target;
+  uniform float size, time, hover, age, beat;
+  uniform vec4 pulse; // direction, radius, strength, flash
   uniform int topic;
   uniform vec3 ink, accent;
   varying vec4 tint;
@@ -28,12 +29,11 @@ const vertex = `
       p.xy += (p.xy-origin) / max(d, 1.) * impulse*3.8;
       p.y += 1.5*sin(phase);
     } else if (topic == 1) {
-      // Lock the simulated pulse to the selected extremum of the oscillator.
-      float phase = time*3.14159;
-      float delay = mod(time - target + 2., 2.);
-      impulse = exp(-delay*3.6) * (1.-smoothstep(0., 68., d));
-      crest = (.45+.4*cos(phase+.035*p.y)) * (1.-smoothstep(8., 95., d));
-      p.xy += (p.xy-origin)*.17*impulse;
+      // The moving contour and the timing trace share the same wavefront.
+      impulse = pulse.z * (1.-smoothstep(0., 12., abs(d-pulse.y)));
+      float flash = pulse.w * (1.-smoothstep(0., 35., d));
+      crest = (.2+.15*cos(age*3.14159+.035*p.y)) * (1.-smoothstep(0., 95., d)) + .4*flash;
+      p.xy += (p.xy-origin) / max(d, 9.) * pulse.x * (5.2*impulse + 2.5*flash);
     } else {
       crest = .17 + .15*sin(.06*p.y+time);
       impulse = beat;
@@ -102,12 +102,12 @@ export function createCortex(canvas, buffer) {
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const uniforms = {};
-  for (const name of ["angle", "cursor", "origin", "size", "time", "hover", "age", "target", "beat", "topic", "ink", "accent"]) {
+  for (const name of ["angle", "cursor", "origin", "size", "time", "hover", "age", "pulse", "beat", "topic", "ink", "accent"]) {
     uniforms[name] = gl.getUniformLocation(program, name);
   }
 
   return {
-    draw({ x, y, hover, time, origin, start, target, topic, beat, dark, scroll }) {
+    draw({ x, y, hover, time, origin, start, pulse, topic, beat, dark, scroll }) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uniforms.angle, .12 + .06*Math.sin(time*.55) + hover*x*.0035 + scroll*.48, -.17 + hover*y*.003);
@@ -117,11 +117,13 @@ export function createCortex(canvas, buffer) {
       gl.uniform1f(uniforms.time, time);
       gl.uniform1f(uniforms.hover, hover);
       gl.uniform1f(uniforms.age, time - start);
-      gl.uniform1f(uniforms.target, target);
+      if (pulse) gl.uniform4f(uniforms.pulse, pulse.direction, pulse.radius, pulse.strength, pulse.flash);
       gl.uniform1f(uniforms.beat, beat);
       gl.uniform1i(uniforms.topic, topic);
       gl.uniform3fv(uniforms.ink, dark ? [.77, .88, .88] : [.10, .22, .24]);
-      gl.uniform3fv(uniforms.accent, dark ? [1, .62, .32] : [.91, .31, .09]);
+      const accent = pulse?.direction === -1 ? (dark ? [.36, .9, .83] : [0, .46, .52])
+        : (dark ? [1, .62, .32] : [.91, .31, .09]);
+      gl.uniform3fv(uniforms.accent, accent);
       gl.drawArrays(gl.POINTS, 0, buffer.byteLength / 4);
     },
     dispose() {
